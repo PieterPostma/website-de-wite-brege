@@ -71,15 +71,15 @@ section { padding: clamp(80px, 11vw, 150px) 0; position: relative; }
 .hs .leg { transform-box: fill-box; transform-origin: 50% 4%; }
 .hs .nk { transform-box: fill-box; transform-origin: 17% 80%; }
 .hs .tail { transform-box: fill-box; transform-origin: 100% 0%; animation: staart 3.4s ease-in-out infinite alternate; } @keyframes staart { from { transform: rotate(-6deg); } to { transform: rotate(14deg); } }
-.graze .nk { animation: graas 4.6s ease-in-out infinite alternate; } .graze.g2 .nk { animation-duration: 6s; animation-delay: -2s; } .graze.g3 .nk { animation-duration: 5.2s; animation-delay: -3.4s; }
-@keyframes graas { 0%, 20% { transform: rotate(104deg); } 45% { transform: rotate(96deg); } 70% { transform: rotate(106deg); } 100% { transform: rotate(99deg); } }
-.walk .nk { transform: rotate(14deg); }
+.graze .nk { transform-origin: 10% 10%; animation: graas 7s ease-in-out infinite; } .graze.g2 .nk { animation-duration: 9s; animation-delay: -3s; } .graze.g3 .nk { animation-duration: 8s; animation-delay: -5.5s; }
+@keyframes graas { 0%, 55%, 100% { transform: rotate(0); } 62% { transform: rotate(-3deg); } 68% { transform: rotate(0); } 75% { transform: rotate(-4deg); } 82% { transform: rotate(0); } }
+.walk .nk { transform: rotate(4deg); }
 .walk .leg { animation: loop 1.3s ease-in-out infinite alternate; } .walk .l2, .walk .l3 { animation-delay: -1.3s; animation-direction: alternate-reverse; }
 @keyframes loop { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
 .runner { position: fixed; z-index: 35; bottom: 4px; left: calc(var(--scroll, 0) * (100vw - 150px) + 12px); width: 118px; pointer-events: none; opacity: 0; transition: left .25s linear, opacity .4s; filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff); }
 .runner.on { opacity: 1; }
 .runner svg { display: block; width: 100%; overflow: visible; transition: transform .25s; } .runner.rev svg { transform: scaleX(-1); }
-.runner .nk { transform: rotate(10deg); transition: transform .3s; } .runner.run .nk { transform: rotate(26deg); }
+.runner .nk { transform: rotate(2deg); transition: transform .3s; } .runner.run .nk { transform: rotate(16deg); }
 .runner.run .hs { animation: galop .42s ease-in-out infinite; } @keyframes galop { 50% { transform: translateY(-9px) rotate(-3deg); } }
 .runner.run .leg { animation: ren .42s linear infinite; } .runner.run .l2 { animation-delay: -.07s; } .runner.run .l3 { animation-delay: -.21s; } .runner.run .l4 { animation-delay: -.28s; }
 @keyframes ren { 0% { transform: rotate(38deg); } 50% { transform: rotate(-42deg); } 100% { transform: rotate(38deg); } }
@@ -182,7 +182,7 @@ footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 22px
       <h1><span>De Wite</span><span><i>Brêge</i></span></h1>
     </div>
     <aside>
-      <p><b>Kleinschalige pensionstalling in Rijs, nabij de Rijsterbossen.</b><br>Rust en ruimte voor je paard, met de bossen van Gaasterland en het IJsselmeer om de hoek.</p>
+      <p><b>Kleinschalige pensionstalling in Rijs, nabij de Rijsterbossen.</b><br>Rust en ruimte voor je paard, met de bossen van Gaasterland om de hoek.</p>
       <a class="btn" href="#contact">Kom kennismaken →</a>
     </aside>
   </div>
@@ -270,7 +270,7 @@ footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 22px
       <div class="l"><span class="lab">Richtprijs per maand</span><div class="eur"><sup>€</sup><span data-count="280">280</span></div><span class="lab" style="opacity:.6">Zomertarief volgt</span></div>
       <div class="r">
         <div><span class="lab" style="color:#4f8a72">Inbegrepen</span><ul><li>Ruwvoer</li><li>Bodembedekking (strokorrels)</li><li>Rijbak, weidegang en kantine</li></ul></div>
-        <div><span class="lab" style="color:var(--red)">Zelf regelen</span><ul><li>Brok (schaf je zelf aan, mag in zakken)</li><li>Een eigen zadelkast</li><li>Extra bodembedekking</li></ul></div>
+        <div><span class="lab" style="color:var(--red)">Zelf regelen</span><ul><li>Uitmesten van je eigen stal</li><li>Brok (schaf je zelf aan, mag in zakken)</li><li>Een eigen zadelkast</li><li>Extra bodembedekking</li></ul></div>
         <p><b>Hoe werkt het?</b> In de prijs zit een vaste hoeveelheid bodembedekking. Verbruik je meer, dan verrekenen we dat. Voor de weideperiode van mei t/m september komt er een apart zomertarief.</p>
       </div>
     </div>
@@ -308,15 +308,28 @@ footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 22px
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 /* paarden tekenen */
+function achterbeen(x, k) { return '<path class="leg ' + k + '" d="M' + (x - 4) + ',78 h22 c0,16 -6,22 -7,30 l-1,14 l3,8 h-13 l1,-8 l0,-12 c-4,-8 -6,-18 -5,-32z"/>'; }
+function voorbeen(x, k) { return '<path class="leg ' + k + '" d="M' + x + ',80 h16 l-3,28 l-1,14 l3,8 h-13 l1,-8 l-2,-14z"/>'; }
+function lijf() {
+  return '<path class="tail" d="M46,54 c-18,2 -26,26 -22,60 c4,-6 8,-10 10,-12 c0,-14 4,-30 14,-40z"/>' +
+    '<g style="filter:brightness(.7)">' + achterbeen(66, 'l2') + voorbeen(138, 'l4') + '</g>' +
+    '<path d="M50,50 C66,42 92,50 112,50 C126,50 134,44 144,44 C158,46 164,62 160,78 C156,90 142,94 128,92 L84,92 C68,94 52,92 44,82 C36,70 38,56 50,50Z"/>' +
+    achterbeen(52, 'l1') + voorbeen(124, 'l3');
+}
+var MANE = ' fill="#000" opacity=".25"';
 function paard(c) {
-  return '<g class="hs" fill="' + c + '"><path class="tail" d="M42,58 q-24,12 -18,50 q8,-20 22,-32z"/>' +
-    '<rect class="leg l1" x="56" y="78" width="10" height="52" rx="4"/><rect class="leg l2" x="71" y="78" width="10" height="52" rx="4"/>' +
-    '<rect class="leg l3" x="124" y="78" width="10" height="52" rx="4"/><rect class="leg l4" x="139" y="78" width="10" height="52" rx="4"/>' +
-    '<ellipse cx="100" cy="70" rx="48" ry="23"/><circle cx="62" cy="68" r="24"/><circle cx="136" cy="70" r="22"/>' +
-    '<g class="nk"><path d="M128,60 L160,14 L176,18 L158,82 Z"/><path d="M160,14 L178,10 L200,34 L191,43 L170,32 Z"/><path d="M165,13 l2,-13 l9,11z"/></g></g>';
+  return '<g class="hs" fill="' + c + '">' + lijf() +
+    '<g class="nk"><path d="M128,56 C132,36 150,18 166,8 C170,5 175,5 178,9 C186,18 194,28 200,36 C202,40 199,45 194,44 C188,43 182,40 178,38 C174,50 170,66 158,86Z"/>' +
+    '<path d="M168,10 L170,-1 L176,8Z"/><path d="M128,56 C132,36 150,18 166,8 L169,12 C155,22 140,38 135,58Z"' + MANE + '/><circle cx="182" cy="19" r="1.8" fill="#000" opacity=".5"/></g></g>';
+}
+function graas(c) {
+  return '<g class="hs" fill="' + c + '">' + lijf() +
+    '<g class="nk"><path d="M128,52 C148,44 164,58 173,78 L185,104 C190,114 194,122 192,128 C190,133 182,134 178,130 C173,124 168,118 165,112 C162,104 162,92 158,82Z"/>' +
+    '<path d="M172,80 L180,72 L181,84Z"/><path d="M128,52 C148,44 164,58 173,78 L168,80 C159,62 146,54 131,57Z"' + MANE + '/></g></g>';
 }
 document.querySelectorAll('[data-horse]').forEach(function (g) {
-  g.innerHTML = paard(g.getAttribute('data-c'));
+  var t = g.getAttribute('data-horse') || '';
+  g.innerHTML = (/graze/.test(t) ? graas : paard)(g.getAttribute('data-c'));
   var cls = g.getAttribute('data-horse'); if (cls) cls.split(' ').forEach(function (c) { g.classList.add(c); });
 });
 /* bosrand en gras */
