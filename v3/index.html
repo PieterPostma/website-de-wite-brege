@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pensionstalling De Wite Brêge · Rijs</title>
+<meta name="description" content="De Wite Brêge: kleinschalige doe-het-zelf pensionstalling aan de Leise Leane in Rijs, Gaasterland. Net gestart, nog 2 boxen vrij.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/map.css">
+<style>
+:root { --bg: #f7f6f0; --white: #fff; --blue: #163a52; --blue2: #0f2a3c; --sky: #d8e7ee; --water: #6fa9c6; --red: #e2512c; --line: rgba(22, 58, 82, .16); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--blue); font: 500 17px/1.65 Manrope, system-ui, sans-serif; overflow-x: hidden; }
+h1, h2, h3 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; margin: 0; line-height: .98; letter-spacing: -.01em; }
+h2 { font-size: clamp(2.6rem, 6.4vw, 5.6rem); } h2 i { color: var(--red); }
+p { margin: 0 0 1em; } a { color: inherit; }
+.wrap { width: min(1200px, 100% - 44px); margin-inline: auto; }
+.lab { font-size: .72rem; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; }
+section { padding: clamp(80px, 11vw, 150px) 0; position: relative; }
+.sec-h { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: start; margin-bottom: clamp(36px, 5vw, 70px); }
+.sec-h .nr { font: italic 400 clamp(4rem, 8vw, 7rem)/.8 'Instrument Serif', serif; color: transparent; -webkit-text-stroke: 1px var(--blue); }
+.sec-h p { max-width: 36em; margin-top: 20px; font-size: 1.08rem; }
+@media (max-width: 700px) { .sec-h { grid-template-columns: 1fr; } }
+
+.js [data-rv] { opacity: 0; transform: translateY(30px); transition: opacity .9s, transform .9s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0ms); }
+.js [data-rv].in { opacity: 1; transform: none; }
+.js [data-rv="clip"] { transform: none; clip-path: inset(0 100% 0 0); transition: clip-path 1.2s cubic-bezier(.7, 0, .2, 1), opacity .2s; }
+.js [data-rv="clip"].in { clip-path: inset(0 0 0 0); }
+
+/* nav + zijindex */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; justify-content: space-between; align-items: center; padding: 16px clamp(16px, 3vw, 40px); background: rgba(247, 246, 240, .85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav b { font: 400 1.5rem 'Instrument Serif', serif; } .nav b i { color: var(--red); }
+.nav div { display: flex; gap: 6px; align-items: center; } .nav a { text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: .9rem; font-weight: 700; position: relative; }
+.nav a:not(.cta)::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .35s; } .nav a:hover::after { transform: scaleX(1); }
+.nav .cta { background: var(--blue); color: #fff; } .nav .cta:hover { background: var(--red); }
+@media (max-width: 760px) { .nav a:not(.cta) { display: none; } }
+.rail { position: fixed; right: 22px; top: 50%; translate: 0 -50%; z-index: 30; width: 2px; height: 180px; background: var(--line); }
+.rail i { position: absolute; left: -4px; top: calc(var(--scroll, 0) * 100%); width: 10px; height: 10px; border-radius: 50%; background: var(--red); translate: 0 -50%; }
+@media (max-width: 900px) { .rail { display: none; } }
+
+/* hero */
+.hero { min-height: 100svh; padding: 120px 0 0; display: flex; flex-direction: column; background: linear-gradient(var(--sky), var(--bg) 62%); overflow: hidden; }
+.hero-g { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: end; }
+.hero h1 { font-size: clamp(3.6rem, 11.5vw, 10.5rem); line-height: .86; }
+.hero h1 i { color: var(--red); }
+.hero h1 span { display: block; opacity: 0; transform: translateY(40px); animation: up 1s cubic-bezier(.2, .8, .2, 1) forwards; } .hero h1 span:nth-child(2) { animation-delay: .15s; padding-left: .9em; }
+@keyframes up { to { opacity: 1; transform: none; } }
+.hero aside { border-left: 2px solid var(--blue); padding-left: 22px; margin-bottom: 14px; opacity: 0; animation: up 1s .5s forwards; }
+.hero aside p { font-size: 1.08rem; }
+.status { display: inline-flex; gap: 10px; align-items: center; background: var(--white); border: 1px solid var(--line); padding: 8px 14px; border-radius: 8px; margin-bottom: 26px; }
+.status u { text-decoration: none; width: 9px; height: 9px; border-radius: 50%; background: var(--red); animation: bl 1.4s infinite; } @keyframes bl { 50% { opacity: .2; } }
+.btn { display: inline-block; padding: 14px 24px; border-radius: 8px; background: var(--red); color: #fff; font-weight: 800; text-decoration: none; position: relative; overflow: hidden; z-index: 0; }
+.btn::before { content: ''; position: absolute; inset: 0; background: var(--blue); transform: translateY(101%); transition: transform .4s cubic-bezier(.2, .8, .2, 1); z-index: -1; } .btn:hover::before { transform: none; }
+@media (max-width: 860px) { .hero-g { grid-template-columns: 1fr; } }
+.brug { width: 100%; display: block; margin-top: auto; }
+.brug .ln { fill: none; stroke: var(--white); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: dr 2.4s cubic-bezier(.6, 0, .2, 1) .5s forwards; filter: drop-shadow(0 4px 0 rgba(22, 58, 82, .25)); }
+.brug .ln.t { stroke-width: 5; animation-delay: 1.2s; }
+@keyframes dr { to { stroke-dashoffset: 0; } }
+.brug .wv { animation: wv 7s linear infinite; } .brug .wv.b { animation-duration: 11s; animation-direction: reverse; }
+@keyframes wv { to { transform: translateX(-200px); } }
+.brug .refl { opacity: .35; animation: sh 3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; } @keyframes sh { to { transform: scaleX(1.03) skewX(3deg); opacity: .2; } }
+.brug .horse { offset-path: path('M-120,262 L380,262 C640,192 960,192 1220,262 L1720,262'); offset-rotate: 0deg; animation: walk 30s linear 2.6s infinite both; } @keyframes walk { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.brug .horse .bob { animation: bob .5s ease-in-out infinite alternate; } @keyframes bob { to { transform: translateY(-4px); } }
+
+/* strip */
+.strip { background: var(--blue); color: #fff; display: grid; grid-template-columns: repeat(4, 1fr); }
+.strip div { padding: 26px clamp(16px, 3vw, 40px); border-right: 1px solid rgba(255, 255, 255, .16); } .strip div:last-child { border: 0; }
+.strip b { display: block; font: 400 clamp(1.5rem, 3vw, 2.4rem)/1.1 'Instrument Serif', serif; margin-top: 6px; } .strip .lab { opacity: .6; }
+@media (max-width: 760px) { .strip { grid-template-columns: 1fr 1fr; } .strip div:nth-child(-n+2) { border-bottom: 1px solid rgba(255, 255, 255, .16); } }
+
+/* over */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 90px); }
+.about .q { font: 400 clamp(1.7rem, 3.2vw, 2.7rem)/1.18 'Instrument Serif', serif; }
+.about .q mark { background: linear-gradient(transparent 62%, #f6c9bc 62%); color: inherit; }
+.plan { margin-top: 24px; display: flex; gap: 16px; align-items: center; padding: 18px 20px; border: 1px dashed var(--blue); border-radius: 12px; background: var(--white); }
+.plan svg { flex: none; width: 46px; }
+@media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+
+/* tegels */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--blue); border-radius: 20px; overflow: hidden; background: var(--white); }
+.tile { padding: clamp(24px, 4vw, 48px); position: relative; overflow: hidden; border-right: 1px solid var(--blue); border-bottom: 1px solid var(--blue); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; transition: color .5s; z-index: 0; }
+.tile:nth-child(2n) { border-right: 0; } .tile:nth-child(n+3) { border-bottom: 0; }
+.tile::before { content: ''; position: absolute; left: 50%; top: 100%; width: 150%; aspect-ratio: 1; border-radius: 50%; background: var(--c, var(--blue)); translate: -50% 0; transition: translate .7s cubic-bezier(.2, .8, .2, 1); z-index: -1; }
+.tile:hover { color: #fff; } .tile:hover::before { translate: -50% -72%; }
+.tile .top { display: flex; justify-content: space-between; align-items: start; }
+.tile .top span { font: italic 400 3.4rem/1 'Instrument Serif', serif; }
+.tile svg { width: 64px; height: 64px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: rotate .6s, scale .6s; } .tile:hover svg { rotate: -8deg; scale: 1.15; }
+.tile h3 { font-size: clamp(2.2rem, 4vw, 3.4rem); margin-bottom: 10px; } .tile p { margin: 0; max-width: 28em; }
+.tile small { display: block; margin-top: 12px; font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+@media (max-width: 700px) { .tiles { grid-template-columns: 1fr; } .tile { border-right: 0 !important; border-bottom: 1px solid var(--blue) !important; } .tile:last-child { border-bottom: 0 !important; } }
+
+/* plattegrond */
+.plat { background: var(--sky); }
+.plat .wbm { --m-land: #eef3ee; --m-a: #d3e3d2; --m-b: #e6ead2; --m-c: #dbe8d6; --m-d: #e9e6cf; --m-e: #cfe2cc; --m-meadow: #8fc49a; --m-sand: #f1d9a4; --m-yard: #f7f3e8; --m-road: #ffffff; --m-path: #e6d6b4; --m-water: #6fa9c6; --m-tree: #4f8a72; --m-tree2: #74aa90; --m-roof: #e2512c; --m-roof2: #9db0bb; --m-house: #c3ced4; --m-kant: #163a52; --m-ink: #163a52; --m-accent: #e2512c; --m-on-accent: #fff; --m-line: rgba(22, 58, 82, .7); --m-stripe: rgba(22, 58, 82, .07); }
+.plat .wb-svg { border: 1px solid var(--blue); box-shadow: 16px 16px 0 var(--blue); }
+.plat .wb-li { background: var(--white); border: 1px solid var(--line); border-radius: 12px; } .plat .wb-li.hot { background: var(--white); border-color: var(--blue); box-shadow: 6px 6px 0 var(--blue); }
+.plat .wb-li strong { font: 400 1.6rem/1.1 'Instrument Serif', serif; }
+
+/* dag */
+.line { display: grid; grid-template-columns: repeat(3, 1fr); position: relative; margin-top: 20px; }
+.line::before { content: ''; position: absolute; left: 0; right: 0; top: 13px; height: 2px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform 1.8s cubic-bezier(.6, 0, .2, 1) .2s; } .line.in::before { transform: scaleX(1); }
+.js .line[data-rv] { opacity: 1; transform: none; }
+.pt { padding: 0 26px 0 0; opacity: 0; transform: translateY(20px); transition: opacity .7s, transform .7s; transition-delay: calc(var(--k) * 450ms + 300ms); } .line.in .pt { opacity: 1; transform: none; }
+.pt::before { content: ''; display: block; width: 28px; height: 28px; border-radius: 50%; background: var(--bg); border: 2px solid var(--blue); box-shadow: inset 0 0 0 6px var(--bg), inset 0 0 0 14px var(--red); margin-bottom: 22px; position: relative; }
+.pt .lab { color: var(--red); } .pt h3 { font-size: 2rem; margin: 8px 0 10px; }
+@media (max-width: 760px) { .line { grid-template-columns: 1fr; gap: 30px; } .line::before { display: none; } }
+
+/* seizoenen */
+.seas { background: var(--blue2); color: #fff; } .seas h2 i { color: #f4a48f; } .seas .sec-h .nr { -webkit-text-stroke-color: #fff; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.se { border-radius: 20px; padding: clamp(26px, 4vw, 48px); position: relative; overflow: hidden; min-height: 400px; display: flex; flex-direction: column; justify-content: flex-end; }
+.se.w { background: linear-gradient(160deg, #234e66, #173447); } .se.z { background: linear-gradient(160deg, #f2c95c, #e9a13a); color: var(--blue2); }
+.se h3 { font-size: clamp(2.6rem, 5vw, 4.2rem); margin: 6px 0 16px; } .se ul { list-style: none; margin: 0; padding: 0; } .se li { padding: 10px 0; border-top: 1px solid rgba(127, 127, 127, .35); }
+.flake { position: absolute; top: -20px; color: #fff; opacity: .7; animation: fall linear infinite; } @keyframes fall { to { transform: translateY(460px) rotate(200deg); } }
+.se .sunb { position: absolute; right: -60px; top: -60px; width: 240px; height: 240px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 0 30px rgba(255, 243, 196, .35), 0 0 0 70px rgba(255, 243, 196, .18); animation: glow 4s ease-in-out infinite alternate; } @keyframes glow { to { scale: 1.08; } }
+@media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
+
+/* tarief */
+.ticket { display: grid; grid-template-columns: .8fr 1.2fr; background: var(--white); border: 1px solid var(--blue); border-radius: 20px; position: relative; box-shadow: 14px 14px 0 var(--red); }
+.ticket .l { padding: clamp(26px, 4vw, 50px); border-right: 2px dashed var(--blue); display: flex; flex-direction: column; justify-content: center; position: relative; }
+.ticket .l::before, .ticket .l::after { content: ''; position: absolute; right: -15px; width: 28px; height: 28px; border-radius: 50%; background: var(--bg); border: 1px solid var(--blue); } .ticket .l::before { top: -15px; } .ticket .l::after { bottom: -15px; }
+.ticket .eur { font: 400 clamp(5rem, 12vw, 9.5rem)/.85 'Instrument Serif', serif; } .ticket .eur sup { font-size: .4em; color: var(--red); }
+.ticket .r { padding: clamp(26px, 4vw, 50px); display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.ticket ul { list-style: none; margin: 10px 0 0; padding: 0; } .ticket li { padding: 8px 0; border-top: 1px solid var(--line); font-size: .96rem; }
+.ticket .r p { grid-column: 1 / -1; margin: 0; padding-top: 16px; border-top: 1px solid var(--blue); font-size: .95rem; }
+@media (max-width: 860px) { .ticket { grid-template-columns: 1fr; } .ticket .l { border-right: 0; border-bottom: 2px dashed var(--blue); } .ticket .l::before, .ticket .l::after { display: none; } } @media (max-width: 520px) { .ticket .r { grid-template-columns: 1fr; } }
+
+/* voor wie */
+.fit { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(30px, 6vw, 80px); }
+.fit ol { list-style: none; margin: 0; padding: 0; } .fit li { display: grid; grid-template-columns: 54px 1fr; align-items: center; padding: 20px 0; border-top: 1px solid var(--blue); font: 400 clamp(1.4rem, 2.6vw, 2rem)/1.15 'Instrument Serif', serif; transition: padding .35s, background .35s; } .fit li:last-child { border-bottom: 1px solid var(--blue); }
+.fit li:hover { padding-left: 16px; background: var(--white); }
+.fit li b { font: 800 1rem Manrope; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; } .fit li.n b { background: var(--red); }
+.xtra { display: grid; gap: 16px; align-content: start; } .xtra div { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 26px; transition: translate .35s, box-shadow .35s; } .xtra div:hover { translate: -6px -6px; box-shadow: 8px 8px 0 var(--blue); }
+.xtra h3 { font-size: 2rem; margin-bottom: 8px; } .xtra p { margin: 0; }
+@media (max-width: 860px) { .fit { grid-template-columns: 1fr; } }
+
+/* contact */
+.contact { background: var(--red); color: #fff; padding-bottom: 0; overflow: hidden; }
+.contact h2 { font-size: clamp(3.4rem, 12vw, 11rem); line-height: .86; } .contact h2 i { color: var(--blue2); }
+.cg { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 20px; margin-top: 50px; }
+.cg > * { text-decoration: none; display: block; border-top: 2px solid #fff; padding-top: 16px; } .cg strong { display: block; font: 400 1.6rem/1.15 'Instrument Serif', serif; margin-top: 8px; } .cg a:hover strong { text-decoration: underline; }
+.cg .lab { opacity: .8; } .is-leeg { opacity: .65; font-style: italic; }
+@media (max-width: 860px) { .cg { grid-template-columns: 1fr; } }
+.contact svg.wave { display: block; width: 100%; margin-top: 70px; }
+footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 22px 0; font-size: .85rem; } footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; } }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Hoofdmenu"><b>De Wite <i>Brêge</i></b><div><a href="#stal">De stal</a><a href="#plattegrond">Plattegrond</a><a href="#seizoenen">Seizoenen</a><a href="#tarief">Tarief</a><a class="cta" href="#contact">Kennismaken</a></div></nav>
+<div class="rail" aria-hidden="true"><i></i></div>
+
+<header class="hero">
+  <div class="wrap hero-g">
+    <div>
+      <div class="status lab"><u></u>Net gestart · nog 2 boxen vrij</div>
+      <h1><span>De Wite</span><span><i>Brêge</i></span></h1>
+    </div>
+    <aside>
+      <p><b>Pensionstalling in Rijs, Gaasterland.</b><br>Een kleinschalige doe-het-zelfstalling aan de Leise Leane. Steek de brug over en kom kijken.</p>
+      <a class="btn" href="#contact">Kom kennismaken →</a>
+    </aside>
+  </div>
+  <svg class="brug" viewBox="0 0 1600 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0,250 C200,230 320,246 420,262 L420,380 H0Z M1180,262 C1300,240 1460,236 1600,252 V380 H1180Z" fill="#b9d3b0"/>
+    <g fill="#4f8a72"><circle cx="110" cy="214" r="38"/><circle cx="170" cy="222" r="28"/><circle cx="1450" cy="212" r="42"/><circle cx="1510" cy="224" r="28"/><rect x="106" y="230" width="6" height="30"/><rect x="1446" y="230" width="6" height="34"/></g>
+    <rect x="400" y="270" width="800" height="110" fill="#6fa9c6"/>
+    <g class="refl" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"><path d="M470,318 Q800,372 1130,318"/></g>
+    <g class="wv" fill="none" stroke="#fff" stroke-width="3" opacity=".6"><path d="M200,300 q25,-12 50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0"/></g>
+    <g class="wv b" fill="none" stroke="#fff" stroke-width="3" opacity=".4"><path d="M200,340 q25,-12 50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0"/></g>
+    <rect x="0" y="270" width="400" height="110" fill="#b9d3b0"/><rect x="1200" y="270" width="400" height="110" fill="#b9d3b0"/>
+    <g class="horse"><g class="bob" transform="translate(-63,-92) scale(.9)" fill="#163a52"><path d="M10,60 q6,-22 34,-22 h36 q10,-22 26,-28 l4,10 q8,6 10,18 l-10,4 q-6,-8 -12,-6 q-2,20 -14,30 v40 h-8 v-36 h-36 v36 h-8 v-38 q-10,-2 -14,-8 q-6,8 -4,22 l-6,2 q-6,-14 2,-24z"/></g></g>
+    <path class="ln" pathLength="1" d="M380,268 C640,196 960,196 1220,268"/>
+    <path class="ln" pathLength="1" d="M400,222 C650,156 950,156 1200,222"/>
+    <path class="ln t" pathLength="1" d="M470,206 V246 M560,186 V226 M660,172 V212 M760,166 V206 M840,166 V206 M940,172 V212 M1040,186 V226 M1130,206 V246"/>
+    <path class="ln" pathLength="1" d="M400,222 V290 M1200,222 V290"/>
+  </svg>
+</header>
+
+<div class="strip">
+  <div><span class="lab">Waar</span><b>Leise Leane 17, Rijs</b></div>
+  <div><span class="lab">Vorm</span><b>Doe-het-zelf</b></div>
+  <div><span class="lab">Vrij</span><b><span data-count="2">2</span> boxen</b></div>
+  <div><span class="lab">Vanaf</span><b>1 februari 2027</b></div>
+</div>
+
+<section id="stal">
+  <div class="wrap">
+    <div class="sec-h" data-rv><div class="nr">01</div><div><div class="lab">Net begonnen</div><h2>Een nieuwe stal, <i>nog volop in opbouw.</i></h2></div></div>
+    <div class="about">
+      <p class="q" data-rv>De stallen zijn gerenoveerd, de rijbak wordt opgeknapt en er is plek voor <mark>nog twee paarden.</mark></p>
+      <div data-rv style="--d:150ms">
+        <p>Bij De Wite Brêge sta je in een klein gezelschap, samen met onder meer een vierjarige merrie. Geen grote manege, wel een erf waar je elkaar kent en het werk samen doet.</p>
+        <p>De stalling is op doe-het-zelfbasis. De bewoners van het erf houden toezicht: wij zijn hier te gast, en zo gaan we ook met de plek om.</p>
+        <div class="plan"><svg viewBox="0 0 48 48" fill="none" stroke="#e2512c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6,40 V20 L24,8 L42,20 V40 M16,40 V26 H32 V40 M2,40 H46"/></svg><span><b>Toekomstplan:</b> een paddock met schuilstal, zodat de bak straks alleen nog rijbak is.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h" data-rv><div class="nr">02</div><div><div class="lab">Voorzieningen</div><h2>Alles op <i>één erf.</i></h2></div></div>
+    <div class="tiles" data-rv>
+      <article class="tile" style="--c:#e2512c"><div class="top"><span>1</span><svg viewBox="0 0 64 64"><path d="M8,56 V26 L32,10 L56,26 V56 M22,56 V36 H42 V56 M22,46 H42 M4,56 H60"/></svg></div><div><h3>Stallen</h3><p>Gerenoveerde buitenstallen, met frisse lucht en zicht op het erf.</p><small>Waterpotje · voerbak · hooinet · strokorrels</small></div></article>
+      <article class="tile" style="--c:#c9962f"><div class="top"><span>2</span><svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="36" rx="4"/><circle cx="32" cy="32" r="9"/><path d="M8,32 H23 M41,32 H56"/></svg></div><div><h3>Rijbak</h3><p>Een buitenbak op het erf. Wordt nu opgeknapt, zodat er weer fijn in gereden kan worden.</p><small>Buitenbak · in opknapbeurt</small></div></article>
+      <article class="tile" style="--c:#4f8a72"><div class="top"><span>3</span><svg viewBox="0 0 64 64"><path d="M4,50 H60 M10,50 V28 M26,50 V28 M42,50 V28 M58,50 V28 M4,34 H60 M4,42 H60 M18,24 q2,-10 8,-12 M34,22 q0,-8 6,-12"/></svg></div><div><h3>Weidegang</h3><p>Omheind grasland naast het erf. In de zomer staan de paarden dag en nacht buiten.</p><small>Mei t/m september · 24/7</small></div></article>
+      <article class="tile" style="--c:#163a52"><div class="top"><span>4</span><svg viewBox="0 0 64 64"><path d="M12,26 H44 V40 a12,12 0 0 1 -12,12 h-8 a12,12 0 0 1 -12,-12Z M44,30 h6 a6,6 0 0 1 0,12 h-6 M22,18 q-4,-5 0,-10 M32,18 q-4,-5 0,-10"/></svg></div><div><h3>Kantine</h3><p>Even zitten met koffie of thee en opwarmen bij de kachel.</p><small>Koffiezetapparaat · waterkoker · toilet · kachel</small></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="plat" id="plattegrond">
+  <div class="wrap">
+    <div class="sec-h" data-rv><div class="nr">03</div><div><div class="lab">Plattegrond</div><h2>Zo ligt het <i>erbij.</i></h2><p>Beweeg over de nummers om te zien wat waar is.</p></div></div>
+    <div data-wb-map data-rv style="--d:120ms"></div>
+  </div>
+</section>
+
+<section id="dag">
+  <div class="wrap">
+    <div class="sec-h" data-rv><div class="nr">04</div><div><div class="lab">Doe-het-zelf</div><h2>Samen draaien we <i>de dag.</i></h2><p>We werken met een rooster, doordeweeks én om het weekend. Zo staan de paarden elke dag op tijd buiten en sta je er nooit alleen voor.</p></div></div>
+    <div class="line" data-rv>
+      <div class="pt" style="--k:0"><span class="lab">'s Ochtends</span><h3>Buiten zetten</h3><p>Wie roosterdienst heeft zet de paarden buiten en voert de brok.</p></div>
+      <div class="pt" style="--k:1"><span class="lab">Overdag</span><h3>Stal en erf</h3><p>Stallen mesten, ook die van elkaar. Hooinetten vullen en het erf netjes achterlaten.</p></div>
+      <div class="pt" style="--k:2"><span class="lab">Eind van de middag</span><h3>Binnen halen</h3><p>De paarden gaan naar binnen. Ben je er zelf bij, dan kun je nog een keer brok voeren.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="seas" id="seizoenen">
+  <div class="wrap">
+    <div class="sec-h" data-rv><div class="nr">05</div><div><div class="lab">Het jaar rond</div><h2>Winter op stal, <i>zomer op het land.</i></h2></div></div>
+    <div class="duo">
+      <div class="se w" data-rv id="snow"><span class="lab">Oktober t/m april</span><h3>Winter</h3><ul><li>Overdag met z'n tweeën of drieën buiten in de bak, met ruwvoer</li><li>'s Nachts op stal</li><li>Dagelijks zelf mest ruimen</li></ul></div>
+      <div class="se z" data-rv style="--d:150ms"><div class="sunb"></div><span class="lab">Mei t/m september</span><h3>Zomer</h3><ul><li>24/7 op het omheinde land, met ruwvoer als dat nodig is</li><li>Bij noodweer, zoals onweer, kunnen ze op stal</li><li>Het land houden we dagelijks bij</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="tarief">
+  <div class="wrap">
+    <div class="sec-h" data-rv><div class="nr">06</div><div><div class="lab">Tarief</div><h2>Wat het <i>kost.</i></h2></div></div>
+    <div class="ticket" data-rv>
+      <div class="l"><span class="lab">Richtprijs per maand</span><div class="eur"><sup>€</sup><span data-count="280">280</span></div><span class="lab" style="opacity:.6">Het bedrag is variabel</span></div>
+      <div class="r">
+        <div><span class="lab" style="color:#4f8a72">Inbegrepen</span><ul><li>Ruwvoer</li><li>Bodembedekking (strokorrels)</li><li>Voerkist voor je eigen voer</li><li>Rijbak, wei en kantine</li></ul></div>
+        <div><span class="lab" style="color:var(--red)">Zelf regelen</span><ul><li>Brok (schaf je zelf aan)</li><li>Een eigen zadelkast</li><li>Extra bodembedekking</li></ul></div>
+        <p><b>Waarom variabel?</b> Wil je meer stalbedekking dan standaard, dan kan dat. We houden het bij en het komt eind van de maand op de factuur.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="voorwie" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h" data-rv><div class="nr">07</div><div><div class="lab">Voor wie</div><h2>Past dit <i>bij jou?</i></h2></div></div>
+    <div class="fit">
+      <ol data-rv><li><b>✓</b>Je bent minimaal 18 jaar</li><li><b>✓</b>Je paard is sociaal met andere paarden</li><li><b>✓</b>Je draait mee in het rooster, ook om het weekend</li><li class="n"><b>✕</b>Geen hengsten en geen Shetlanders</li></ol>
+      <div class="xtra" data-rv style="--d:150ms"><div><h3>Les</h3><p>Verder komen met je paard? Les op het erf is mogelijk.</p></div><div><h3>Op vakantie</h3><p>Ben je weg, dan kan je paard die weken in conditie worden gehouden.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="lab" style="margin-bottom:20px">08 · Kennismaken</div>
+    <h2 data-rv>Steek de brug <i>over.</i></h2>
+    <div class="cg" data-rv style="--d:150ms">
+      <p>Stuur een bericht met wat informatie over jezelf en je paard, en de vragen die je nog hebt. Wie weet maken we snel kennis.</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=Leise+Leane+17+Rijs" target="_blank" rel="noopener"><span class="lab">Adres ↗</span><strong>Leise Leane 17<br>Rijs, Friesland</strong></a>
+      <div><span class="lab">Telefoon / WhatsApp</span><strong data-contact="telefoon">volgt binnenkort</strong></div>
+      <div><span class="lab">E-mail</span><strong data-contact="email">volgt binnenkort</strong></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 q100,-50 200,0 t200,0 t200,0 t200,0 t200,0 t200,0 t200,0 t200,0 V120 H0Z" fill="#0f2a3c"/></svg>
+</section>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Pensionstalling De Wite Brêge</span><span>Leise Leane 17 · Rijs · Gaasterland</span></div></footer>
+
+<script src="../assets/common.js"></script>
+<script src="../assets/map.js"></script>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+var snow = document.getElementById('snow');
+for (var i = 0; i < 14; i++) {
+  var f = document.createElement('span'); f.className = 'flake'; f.textContent = '✻'; f.setAttribute('aria-hidden', 'true');
+  f.style.cssText = 'left:' + (i * 7.3 % 100) + '%;font-size:' + (10 + i % 4 * 5) + 'px;animation-duration:' + (7 + i % 5 * 2) + 's;animation-delay:-' + (i * 1.3) + 's';
+  snow.prepend(f);
+}
+</script>
+</body>
+</html>

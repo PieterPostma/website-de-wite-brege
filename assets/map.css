@@ -1,0 +1,80 @@
+/* Plattegrond – basisstijl. Thema's overschrijven de --m-* variabelen. */
+.wbm {
+  --m-land: #cfd9b4; --m-a: #9fb87a; --m-b: #d9d7a0; --m-c: #b3c98c; --m-d: #c9c08a; --m-e: #bcd195;
+  --m-meadow: #7fae5c; --m-sand: #e6cf9c; --m-yard: #e9e1cd; --m-road: #f6f1e4; --m-path: #dcc79a;
+  --m-water: #7fb4c9; --m-tree: #3f6b3d; --m-tree2: #5c8a50; --m-roof: #c2562e; --m-roof2: #8b6a52;
+  --m-house: #a9a39a; --m-kant: #e2b24a; --m-ink: #23301f; --m-accent: #c2562e; --m-on-accent: #fff;
+  --m-line: rgba(35, 48, 31, .55); --m-stripe: rgba(35, 48, 31, .1);
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: center;
+}
+.wbm-stage { position: relative; }
+.wb-svg { display: block; width: 100%; height: auto; border-radius: 28px; overflow: visible; }
+.wb-land { fill: var(--m-land); }
+.wb-fld { opacity: 0; transition: opacity .9s ease; transition-delay: calc(var(--i, 0) * 90ms); }
+.wb-fld.a { fill: var(--m-a); } .wb-fld.b { fill: var(--m-b); } .wb-fld.c { fill: var(--m-c); }
+.wb-fld.d { fill: var(--m-d); } .wb-fld.e { fill: var(--m-e); }
+.wb-yard { fill: var(--m-yard); }
+.wb-over { pointer-events: none; }
+.wb-stripe { stroke: var(--m-stripe); stroke-width: 3; }
+.wb-grain { fill: var(--m-stripe); }
+.wb-water { fill: none; stroke: var(--m-water); stroke-width: 20; stroke-linecap: round; stroke-linejoin: round; }
+.wb-water.thin { stroke-width: 9; }
+.wb-road { fill: none; stroke: var(--m-road); stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; }
+.wb-path { fill: none; stroke: var(--m-path); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.wb-draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s cubic-bezier(.6, 0, .2, 1) .5s; }
+.wb-fence { fill: none; stroke: var(--m-line); stroke-width: 4; stroke-linejoin: round; transition-delay: 1.3s; }
+.wb-zshape { transition: fill-opacity .35s, stroke-width .35s, opacity .35s, filter .35s; stroke: var(--m-ink); stroke-width: 0; }
+.wb-zshape.z1 { fill: var(--m-roof); } .wb-zshape.z2 { fill: var(--m-sand); }
+.wb-zshape.z3 { fill: var(--m-meadow); } .wb-zshape.z4 { fill: var(--m-kant); }
+.wb-zone polygon.wb-zshape { opacity: 0; transition: opacity .9s ease .7s, filter .35s; }
+.wb-house { fill: var(--m-house); } .wb-roof2 { fill: var(--m-roof2); }
+.wb-shadow { fill: rgba(0, 0, 0, .18); }
+.wb-ridge { stroke: rgba(255, 255, 255, .45); stroke-width: 2; }
+.wb-tree { fill: var(--m-tree); } .wb-tree2 { fill: var(--m-tree2); }
+.wb-pop { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .6s cubic-bezier(.34, 1.56, .64, 1); transition-delay: calc(900ms + var(--i, 0) * 70ms); }
+.wb-horse { fill: var(--m-ink); opacity: 0; transition: opacity 1s 2.4s; } .wb-horse.h2 { fill: var(--m-roof2); }
+.wb-label { font-weight: 600; font-size: 19px; letter-spacing: .14em; text-transform: uppercase; fill: var(--m-ink); opacity: 0; transition: opacity 1s 2s; }
+.wb-label.w { fill: var(--m-water); filter: brightness(.6); font-style: italic; }
+.wb-compass circle { fill: var(--m-road); stroke: var(--m-ink); stroke-width: 2; }
+.wb-compass path { fill: var(--m-ink); opacity: .35; } .wb-compass path.n { fill: var(--m-accent); opacity: 1; }
+.wb-compass text { font-weight: 700; font-size: 18px; fill: var(--m-ink); }
+.wb-mk { cursor: pointer; }
+.wb-dot { fill: var(--m-ink); stroke: var(--m-road); stroke-width: 4; transition: fill .3s; }
+.wb-num { font-weight: 700; font-size: 26px; fill: var(--m-road); pointer-events: none; }
+.wb-pulse { fill: none; stroke: var(--m-accent); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.wb-zone { cursor: pointer; }
+
+.is-live .wb-fld, .is-live .wb-zone polygon.wb-zshape { opacity: 1; }
+.is-live .wb-draw { stroke-dashoffset: 0; }
+.is-live .wb-pop { transform: scale(1); }
+.is-live .wb-horse { opacity: .85; } .is-live .wb-label { opacity: .7; }
+
+.wbm[data-hot] .wb-zone:not(.hot) .wb-zshape { filter: saturate(.45) brightness(1.06); }
+.wb-zone.hot .wb-zshape { stroke-width: 5; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .28)); }
+.wb-mk.hot .wb-dot { fill: var(--m-accent); }
+.wb-mk.hot .wb-num { fill: var(--m-on-accent); }
+.wb-mk.hot .wb-pulse { animation: wbPulse 1.6s ease-out infinite; }
+@keyframes wbPulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(2.3); opacity: 0; } }
+
+.wbm-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.wb-li { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; padding: 16px 18px; border-radius: 16px; cursor: pointer; border: 1px solid transparent; transition: background .3s, border-color .3s, transform .3s; outline: none; }
+.wb-li-n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--m-ink); color: var(--m-road); transition: background .3s, color .3s, transform .3s; }
+.wb-li-b { display: grid; gap: 2px; }
+.wb-li strong { font-size: 1.15rem; line-height: 1.2; }
+.wb-li em { font-style: normal; opacity: .65; font-size: .9rem; }
+.wb-li-d { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s ease, opacity .4s ease, margin .4s; font-size: .95rem; line-height: 1.5; }
+.wb-li-d::before { content: ''; } /* nodig voor 0fr-truc */
+.wb-li-d { overflow: hidden; max-height: 0; transition: max-height .45s ease, opacity .4s ease, margin .4s; }
+.wb-li.hot { background: rgba(127, 127, 127, .1); border-color: rgba(127, 127, 127, .25); transform: translateX(6px); }
+.wb-li.hot .wb-li-n { background: var(--m-accent); color: var(--m-on-accent); transform: scale(1.08); }
+.wb-li.hot .wb-li-d { max-height: 140px; opacity: .85; margin-top: 6px; }
+.wb-li:focus-visible { border-color: var(--m-accent); }
+
+@media (max-width: 860px) {
+  .wbm { grid-template-columns: 1fr; }
+  .wb-li.hot { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wb-fld, .wb-draw, .wb-pop, .wb-horse, .wb-label, .wb-zone polygon.wb-zshape { transition: none; }
+  .wb-mk.hot .wb-pulse { animation: none; }
+}

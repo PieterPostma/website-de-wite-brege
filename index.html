@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>De Wite Brêge · drie websitevoorstellen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,300&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; background: #efece4; color: #1c2620; font: 500 17px/1.6 Manrope, system-ui, sans-serif; display: flex; flex-direction: column; }
+header { padding: clamp(40px, 7vw, 90px) clamp(20px, 5vw, 70px) 30px; }
+header small { font-weight: 800; letter-spacing: .22em; text-transform: uppercase; font-size: .72rem; }
+h1 { font: 400 clamp(2.6rem, 7vw, 5.6rem)/.95 'Instrument Serif', serif; margin: 14px 0 12px; }
+header p { max-width: 40em; margin: 0; opacity: .75; }
+main { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0 clamp(20px, 5vw, 70px) clamp(30px, 5vw, 70px); }
+a.v { text-decoration: none; border-radius: 28px; padding: clamp(24px, 3vw, 40px); min-height: 440px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s; opacity: 0; animation: in .9s cubic-bezier(.2, .8, .2, 1) forwards; }
+a.v:nth-child(2) { animation-delay: .12s; } a.v:nth-child(3) { animation-delay: .24s; }
+@keyframes in { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; } }
+a.v:hover { transform: translateY(-12px) rotate(-1deg); box-shadow: 0 40px 60px -34px rgba(0, 0, 0, .55); }
+a.v .n { font-size: .72rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
+a.v .t { font-size: clamp(2.6rem, 4.6vw, 4.4rem); line-height: .9; }
+a.v p { margin: 14px 0 0; font-size: .95rem; opacity: .85; max-width: 24em; }
+a.v .go { display: inline-flex; gap: 10px; margin-top: 22px; font-weight: 800; transition: gap .3s; } a.v:hover .go { gap: 20px; }
+.a { background: #f4ecdc; color: #22301f; border: 1px solid rgba(34, 48, 31, .2); } .a .t { font-family: Fraunces, serif; } .a .t i { color: #c2562e; font-weight: 300; }
+.b { background: #0d130f; color: #ece7d6; } .b .t { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -.04em; } .b .t i { font-style: normal; color: #d6f158; }
+.c { background: #d8e7ee; color: #163a52; border: 1px solid #163a52; } .c .t { font-family: 'Instrument Serif', serif; } .c .t i { color: #e2512c; }
+.dot { position: absolute; right: -50px; top: -50px; width: 190px; height: 190px; border-radius: 50%; transition: scale .7s cubic-bezier(.2, .8, .2, 1); } a.v:hover .dot { scale: 1.5; }
+.a .dot { background: #e3b449; } .b .dot { background: #d6f158; } .c .dot { background: #e2512c; }
+footer { padding: 0 clamp(20px, 5vw, 70px) 30px; font-size: .82rem; opacity: .6; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } a.v { min-height: 300px; } }
+</style>
+</head>
+<body>
+<header>
+  <small>Pensionstalling De Wite Brêge · Rijs</small>
+  <h1>Drie voorstellen voor de website</h1>
+  <p>Dezelfde inhoud, drie verschillende karakters. Klik een versie aan om hem volledig te bekijken.</p>
+</header>
+<main>
+  <a class="v a" href="v1/"><span class="dot"></span><span class="n">Versie 1</span><span><span class="t">Lân &amp; <i>rust</i></span><p>Warm en landelijk. Getekend landschap met het witte bruggetje, papierstructuur en een seizoensschakelaar.</p><span class="go">Bekijk versie 1 <b>→</b></span></span></a>
+  <a class="v b" href="v2/"><span class="dot"></span><span class="n">Versie 2</span><span><span class="t">Nacht &amp; <i>neon</i></span><p>Donker, groot en gedurfd. Reusachtige letters, een lichtvlek die je muis volgt en een plattegrond als nachtkaart.</p><span class="go">Bekijk versie 2 <b>→</b></span></span></a>
+  <a class="v c" href="v3/"><span class="dot"></span><span class="n">Versie 3</span><span><span class="t">De <i>Brêge</i></span><p>Licht en strak. Een brug die zichzelf tekent boven golvend water, met een paard dat eroverheen loopt.</p><span class="go">Bekijk versie 3 <b>→</b></span></span></a>
+</main>
+<footer>Conceptversies · contactgegevens en foto's volgen</footer>
+</body>
+</html>
