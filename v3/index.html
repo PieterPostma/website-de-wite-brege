@@ -50,6 +50,11 @@ section { padding: clamp(80px, 11vw, 150px) 0; position: relative; }
 @keyframes up { to { opacity: 1; transform: none; } }
 .hero aside { border-left: 2px solid var(--blue); padding-left: 22px; margin-bottom: 14px; opacity: 0; animation: up 1s .5s forwards; }
 .hero aside p { font-size: 1.08rem; }
+.film { position: relative; margin: 0 0 28px; max-width: 440px; aspect-ratio: 1; border-radius: 22px; overflow: hidden; border: 1px solid var(--blue); box-shadow: 10px 10px 0 var(--red); background: var(--sky); rotate: -1.5deg; opacity: 0; animation: up 1s .3s forwards; }
+.film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.film .again { position: absolute; right: 12px; bottom: 12px; padding: 9px 14px; border: 0; border-radius: 99px; background: rgba(255, 255, 255, .92); color: var(--blue); font: 800 .82rem Manrope, sans-serif; cursor: pointer; }
+.film .again:hover { background: var(--red); color: #fff; }
+@media (max-width: 860px) { .film { max-width: none; rotate: 0deg; } }
 .status { display: inline-flex; gap: 16px; align-items: center; background: var(--white); border: 1px solid var(--blue); padding: 14px 22px 14px 18px; border-radius: 12px; margin-bottom: 30px; box-shadow: 6px 6px 0 var(--red); }
 .status b { display: block; font: 400 clamp(1.7rem, 3.2vw, 2.5rem)/1 'Instrument Serif', serif; } .status small { display: block; font-size: .74rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; margin-top: 6px; }
 .status u { text-decoration: none; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--red); animation: bl 1.4s infinite; } @keyframes bl { 50% { opacity: .2; } }
@@ -181,10 +186,16 @@ footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 22px
       <div class="status"><u></u><span><b>Stal in opbouw</b><small>Nog enkele plekken beschikbaar</small></span></div>
       <h1><span>De Wite</span><span><i>Brêge</i></span></h1>
     </div>
+    <div class="rechts">
+    <figure class="film">
+      <video src="../assets/weide.mp4" poster="../assets/weide-start.jpg" autoplay muted playsinline preload="auto" aria-label="Twee paarden aan het hek die de wei in lopen"></video>
+      <button class="again" type="button" hidden>↻ Nog een keer</button>
+    </figure>
     <aside>
       <p><b>Kleinschalige pensionstalling in Rijs, nabij de Rijsterbossen.</b><br>Rust en ruimte voor je paard, met de bossen van Gaasterland om de hoek.</p>
       <a class="btn" href="#contact">Kom kennismaken →</a>
     </aside>
+    </div>
   </div>
   <svg class="wei" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <circle class="zon" cx="1270" cy="120" r="64" fill="#fff3c4"/>
@@ -339,6 +350,10 @@ for (var x = -20, k = 1; x < 1640; k++) { var r = 30 + rnd(k) * 34; h += '<circl
 bos.innerHTML = h; h = '';
 for (var gx = 6, k2 = 1; gx < 1600; k2++) { var gh = 22 + rnd(k2) * 46, lean = (rnd(k2 + 3) - .5) * 16; h += '<path class="spriet" d="M' + gx + ',420 q' + lean.toFixed(0) + ',-' + (gh * .7).toFixed(0) + ' ' + (lean * 1.4).toFixed(0) + ',-' + gh.toFixed(0) + ' q' + (2 - lean * .4).toFixed(0) + ',' + (gh * .5).toFixed(0) + ' 7,' + gh.toFixed(0) + 'z" style="animation-delay:-' + (rnd(k2 + 7) * 4).toFixed(1) + 's"/>'; gx += 9 + rnd(k2 + 1) * 22; }
 gras.innerHTML = h;
+/* video: speelt één keer, blijft op het grazende paard staan */
+var film = document.querySelector('.film video'), again = document.querySelector('.film .again');
+film.addEventListener('ended', function () { again.hidden = false; });
+again.addEventListener('click', function () { again.hidden = true; film.currentTime = 0; film.play(); });
 /* meerennend paard */
 var runner = document.querySelector('.runner'), lastY = scrollY, stopT;
 addEventListener('scroll', function () {
