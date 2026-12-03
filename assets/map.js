@@ -2,9 +2,9 @@
    Gebruik: <div data-wb-map></div> + map.css. Kleuren via CSS-variabelen (--m-*). */
 (function () {
   var ZONES = [
-    { n: 1, t: 'Stallen', s: 'Gerenoveerde buitenstallen', d: 'Buitenboxen met waterpotje, voerbak en hooinet. Op dit moment zijn er nog 2 boxen vrij.' },
-    { n: 2, t: 'Rijbak', s: 'Buitenbak op het erf', d: 'De buitenbak wordt nu opgeknapt, zodat er straks weer fijn in gereden kan worden.' },
-    { n: 3, t: 'Weidegang', s: 'Omheind grasland', d: 'Van mei t/m september staan de paarden hier dag en nacht buiten, met ruwvoer erbij als dat nodig is.' },
+    { n: 1, t: 'Stallen', s: 'Volledig gerenoveerd', d: 'Volledig gerenoveerd en nieuw, met zicht op het land en de weidegang. Er zijn nog enkele plekken beschikbaar.' },
+    { n: 2, t: 'Rijbak', s: 'Buitenbak van 20 × 40 meter', d: 'Een buitenbak van 20 bij 40 meter, direct naast de weidegang.' },
+    { n: 3, t: 'Weidegang', s: 'Omheind grasland', d: 'Omheinde weidegang direct naast het erf, van mei t/m september.' },
     { n: 4, t: 'Kantine', s: 'Even opwarmen', d: 'Met koffiezetapparaat, waterkoker, toilet en kachel. Voor een bakje koffie na het mesten.' }
   ];
 
@@ -42,7 +42,7 @@
   var stoarm = [[792, 118], [900, 262], [1000, 384], [1112, 486]];
 
   var svg =
-    '<svg class="wb-svg" viewBox="0 0 1200 1160" role="img" aria-label="Plattegrond van Pensionstalling De Wite Brêge aan de Leise Leane 17 in Rijs">' +
+    '<svg class="wb-svg" viewBox="0 0 1200 1160" role="img" aria-label="Plattegrond van Pensionstalling De Wite Brêge in Rijs">' +
     '<defs>' +
     '<pattern id="wbStripe" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line class="wb-stripe" x1="0" y1="0" x2="0" y2="14"/></pattern>' +
     '<pattern id="wbStripe2" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)"><line class="wb-stripe" x1="0" y1="0" x2="0" y2="18"/></pattern>' +
@@ -79,9 +79,9 @@
     '<g class="wb-zone" data-zone="3"><polygon class="wb-zshape z3" points="270,690 450,572 532,655 700,560 736,632 604,742 672,832 472,952"/>' +
     '<polygon class="wb-over" points="270,690 450,572 532,655 700,560 736,632 604,742 672,832 472,952" fill="url(#wbStripe)"/>' +
     '<path class="wb-fence wb-draw" pathLength="1" d="M270,690 L450,572 L532,655 L700,560 L736,632 L604,742 L672,832 L472,952 Z"/></g>' +
-    '<g class="wb-zone" data-zone="2"><polygon class="wb-zshape z2" points="628,738 738,652 796,706 684,794"/>' +
-    '<polygon class="wb-over" points="628,738 738,652 796,706 684,794" fill="url(#wbDots)"/>' +
-    '<path class="wb-fence wb-draw" pathLength="1" d="M628,738 L738,652 L796,706 L684,794 Z"/></g>' +
+    '<g class="wb-zone" data-zone="2"><polygon class="wb-zshape z2" points="628,738 738,652 781,707 671,793"/>' +
+    '<polygon class="wb-over" points="628,738 738,652 781,707 671,793" fill="url(#wbDots)"/>' +
+    '<path class="wb-fence wb-draw" pathLength="1" d="M628,738 L738,652 L781,707 L671,793 Z"/></g>' +
     /* gebouwen */
     bld(668, 442, 46, 22, 20, 'wb-roof2') +
     bld(902, 516, 112, 70, 38, 'wb-house') +
@@ -96,12 +96,8 @@
     '<g><ellipse class="wb-horse" rx="9" ry="5"/><animateMotion dur="46s" repeatCount="indefinite" rotate="auto" path="M380,720 C450,650 520,760 600,690 C640,700 560,820 500,860 C430,900 340,800 380,720 Z"/></g>' +
     '<g><ellipse class="wb-horse h2" rx="8" ry="4.5"/><animateMotion dur="58s" repeatCount="indefinite" rotate="auto" path="M520,800 C470,760 420,800 440,850 C470,900 560,860 590,800 C600,760 560,780 520,800 Z"/></g>' +
     '</g>' +
-    /* straatnamen */
-    '<text class="wb-label" dy="-16"><textPath href="#wbLeise" startOffset="44%">Leise Leane</textPath></text>' +
-    '<text class="wb-label" dy="-16"><textPath href="#wbStoarm" startOffset="6%">Stoarmleane</textPath></text>' +
-    '<text class="wb-label w" transform="translate(716,70) rotate(57)">Feart</text>' +
     /* markers */
-    marker(3, 470, 770) + marker(2, 712, 722) + marker(1, 836, 374) + marker(4, 822, 548) +
+    marker(3, 470, 770) + marker(2, 704, 722) + marker(1, 836, 374) + marker(4, 822, 548) +
     /* kompas */
     '<g transform="translate(96,1060)"><g class="wb-compass wb-pop" style="--i:20"><circle r="44"/><path d="M0,-32 L9,0 L0,32 L-9,0 Z"/><path class="n" d="M0,-32 L9,0 L-9,0 Z"/><text y="-50" text-anchor="middle">N</text></g></g>' +
     '</g></svg>';

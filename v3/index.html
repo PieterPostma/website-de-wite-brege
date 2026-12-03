@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pensionstalling De Wite Brêge · Rijs</title>
-<meta name="description" content="De Wite Brêge: kleinschalige doe-het-zelf pensionstalling aan de Leise Leane in Rijs, Gaasterland. Net gestart, nog 2 boxen vrij.">
+<meta name="description" content="De Wite Brêge: kleinschalige doe-het-zelf pensionstalling in Rijs, nabij de Rijsterbossen in Gaasterland. Net gestart, nog enkele plekken beschikbaar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -50,20 +50,41 @@ section { padding: clamp(80px, 11vw, 150px) 0; position: relative; }
 @keyframes up { to { opacity: 1; transform: none; } }
 .hero aside { border-left: 2px solid var(--blue); padding-left: 22px; margin-bottom: 14px; opacity: 0; animation: up 1s .5s forwards; }
 .hero aside p { font-size: 1.08rem; }
-.status { display: inline-flex; gap: 10px; align-items: center; background: var(--white); border: 1px solid var(--line); padding: 8px 14px; border-radius: 8px; margin-bottom: 26px; }
-.status u { text-decoration: none; width: 9px; height: 9px; border-radius: 50%; background: var(--red); animation: bl 1.4s infinite; } @keyframes bl { 50% { opacity: .2; } }
+.status { display: inline-flex; gap: 16px; align-items: center; background: var(--white); border: 1px solid var(--blue); padding: 14px 22px 14px 18px; border-radius: 12px; margin-bottom: 30px; box-shadow: 6px 6px 0 var(--red); }
+.status b { display: block; font: 400 clamp(1.7rem, 3.2vw, 2.5rem)/1 'Instrument Serif', serif; } .status small { display: block; font-size: .74rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; margin-top: 6px; }
+.status u { text-decoration: none; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--red); animation: bl 1.4s infinite; } @keyframes bl { 50% { opacity: .2; } }
 .btn { display: inline-block; padding: 14px 24px; border-radius: 8px; background: var(--red); color: #fff; font-weight: 800; text-decoration: none; position: relative; overflow: hidden; z-index: 0; }
 .btn::before { content: ''; position: absolute; inset: 0; background: var(--blue); transform: translateY(101%); transition: transform .4s cubic-bezier(.2, .8, .2, 1); z-index: -1; } .btn:hover::before { transform: none; }
 @media (max-width: 860px) { .hero-g { grid-template-columns: 1fr; } }
-.brug { width: 100%; display: block; margin-top: auto; }
-.brug .ln { fill: none; stroke: var(--white); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: dr 2.4s cubic-bezier(.6, 0, .2, 1) .5s forwards; filter: drop-shadow(0 4px 0 rgba(22, 58, 82, .25)); }
-.brug .ln.t { stroke-width: 5; animation-delay: 1.2s; }
 @keyframes dr { to { stroke-dashoffset: 0; } }
-.brug .wv { animation: wv 7s linear infinite; } .brug .wv.b { animation-duration: 11s; animation-direction: reverse; }
 @keyframes wv { to { transform: translateX(-200px); } }
-.brug .refl { opacity: .35; animation: sh 3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; } @keyframes sh { to { transform: scaleX(1.03) skewX(3deg); opacity: .2; } }
-.brug .horse { offset-path: path('M-120,262 L380,262 C640,192 960,192 1220,262 L1720,262'); offset-rotate: 0deg; animation: walk 30s linear 2.6s infinite both; } @keyframes walk { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-.brug .horse .bob { animation: bob .5s ease-in-out infinite alternate; } @keyframes bob { to { transform: translateY(-4px); } }
+
+.wei { width: 100%; display: block; margin-top: auto; }
+.hero-g { position: relative; z-index: 1; margin-bottom: clamp(-110px, -7vw, -30px); }
+.wei .zon { animation: zon 2.4s cubic-bezier(.2, .8, .2, 1) both; transform-box: fill-box; } @keyframes zon { from { transform: translateY(140px); opacity: 0; } }
+.wei .wolk { animation: wolk 80s linear infinite; } .wei .wolk.w2 { animation-duration: 120s; animation-delay: -50s; } @keyframes wolk { from { transform: translateX(-200px); } to { transform: translateX(1800px); } }
+.wei .hek path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: dr 2.4s cubic-bezier(.6, 0, .2, 1) .4s forwards; } @keyframes dr { to { stroke-dashoffset: 0; } }
+.wei .tree { transform-box: fill-box; transform-origin: 50% 100%; animation: tr 6s ease-in-out infinite alternate; } @keyframes tr { to { transform: skewX(2.5deg); } }
+.wei .spriet { transform-box: fill-box; transform-origin: 50% 100%; animation: spr 3.6s ease-in-out infinite alternate; } @keyframes spr { from { transform: skewX(-9deg); } to { transform: skewX(10deg); } }
+.wei .stap { animation: stap 70s linear infinite; } @keyframes stap { from { transform: translateX(-200px); } to { transform: translateX(1750px); } }
+/* paard (gedeeld door weidescene en meerennend paard) */
+.hs .leg { transform-box: fill-box; transform-origin: 50% 4%; }
+.hs .nk { transform-box: fill-box; transform-origin: 17% 80%; }
+.hs .tail { transform-box: fill-box; transform-origin: 100% 0%; animation: staart 3.4s ease-in-out infinite alternate; } @keyframes staart { from { transform: rotate(-6deg); } to { transform: rotate(14deg); } }
+.graze .nk { animation: graas 4.6s ease-in-out infinite alternate; } .graze.g2 .nk { animation-duration: 6s; animation-delay: -2s; } .graze.g3 .nk { animation-duration: 5.2s; animation-delay: -3.4s; }
+@keyframes graas { 0%, 20% { transform: rotate(104deg); } 45% { transform: rotate(96deg); } 70% { transform: rotate(106deg); } 100% { transform: rotate(99deg); } }
+.walk .nk { transform: rotate(14deg); }
+.walk .leg { animation: loop 1.3s ease-in-out infinite alternate; } .walk .l2, .walk .l3 { animation-delay: -1.3s; animation-direction: alternate-reverse; }
+@keyframes loop { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+.runner { position: fixed; z-index: 35; bottom: 4px; left: calc(var(--scroll, 0) * (100vw - 150px) + 12px); width: 118px; pointer-events: none; opacity: 0; transition: left .25s linear, opacity .4s; filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff); }
+.runner.on { opacity: 1; }
+.runner svg { display: block; width: 100%; overflow: visible; transition: transform .25s; } .runner.rev svg { transform: scaleX(-1); }
+.runner .nk { transform: rotate(10deg); transition: transform .3s; } .runner.run .nk { transform: rotate(26deg); }
+.runner.run .hs { animation: galop .42s ease-in-out infinite; } @keyframes galop { 50% { transform: translateY(-9px) rotate(-3deg); } }
+.runner.run .leg { animation: ren .42s linear infinite; } .runner.run .l2 { animation-delay: -.07s; } .runner.run .l3 { animation-delay: -.21s; } .runner.run .l4 { animation-delay: -.28s; }
+@keyframes ren { 0% { transform: rotate(38deg); } 50% { transform: rotate(-42deg); } 100% { transform: rotate(38deg); } }
+.runner.run .tail { animation: none; transform: rotate(48deg); }
+@media (max-width: 700px) { .wei { height: 220px; } .runner { width: 84px; left: calc(var(--scroll, 0) * (100vw - 110px) + 8px); } }
 
 /* strip */
 .strip { background: var(--blue); color: #fff; display: grid; grid-template-columns: repeat(4, 1fr); }
@@ -152,50 +173,51 @@ footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 22px
 <body>
 <nav class="nav" aria-label="Hoofdmenu"><b>De Wite <i>Brêge</i></b><div><a href="#stal">De stal</a><a href="#plattegrond">Plattegrond</a><a href="#seizoenen">Seizoenen</a><a href="#tarief">Tarief</a><a class="cta" href="#contact">Kennismaken</a></div></nav>
 <div class="rail" aria-hidden="true"><i></i></div>
+<div class="runner" aria-hidden="true"><svg viewBox="0 0 210 140"><g data-horse="" data-c="#163a52"></g></svg></div>
 
 <header class="hero">
   <div class="wrap hero-g">
     <div>
-      <div class="status lab"><u></u>Net gestart · nog 2 boxen vrij</div>
+      <div class="status"><u></u><span><b>Stal in opbouw</b><small>Nog enkele plekken beschikbaar</small></span></div>
       <h1><span>De Wite</span><span><i>Brêge</i></span></h1>
     </div>
     <aside>
-      <p><b>Pensionstalling in Rijs, Gaasterland.</b><br>Een kleinschalige doe-het-zelfstalling aan de Leise Leane. Steek de brug over en kom kijken.</p>
+      <p><b>Kleinschalige pensionstalling in Rijs, nabij de Rijsterbossen.</b><br>Rust en ruimte voor je paard, met de bossen van Gaasterland en het IJsselmeer om de hoek.</p>
       <a class="btn" href="#contact">Kom kennismaken →</a>
     </aside>
   </div>
-  <svg class="brug" viewBox="0 0 1600 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path d="M0,250 C200,230 320,246 420,262 L420,380 H0Z M1180,262 C1300,240 1460,236 1600,252 V380 H1180Z" fill="#b9d3b0"/>
-    <g fill="#4f8a72"><circle cx="110" cy="214" r="38"/><circle cx="170" cy="222" r="28"/><circle cx="1450" cy="212" r="42"/><circle cx="1510" cy="224" r="28"/><rect x="106" y="230" width="6" height="30"/><rect x="1446" y="230" width="6" height="34"/></g>
-    <rect x="400" y="270" width="800" height="110" fill="#6fa9c6"/>
-    <g class="refl" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"><path d="M470,318 Q800,372 1130,318"/></g>
-    <g class="wv" fill="none" stroke="#fff" stroke-width="3" opacity=".6"><path d="M200,300 q25,-12 50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0"/></g>
-    <g class="wv b" fill="none" stroke="#fff" stroke-width="3" opacity=".4"><path d="M200,340 q25,-12 50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0"/></g>
-    <rect x="0" y="270" width="400" height="110" fill="#b9d3b0"/><rect x="1200" y="270" width="400" height="110" fill="#b9d3b0"/>
-    <g class="horse"><g class="bob" transform="translate(-63,-92) scale(.9)" fill="#163a52"><path d="M10,60 q6,-22 34,-22 h36 q10,-22 26,-28 l4,10 q8,6 10,18 l-10,4 q-6,-8 -12,-6 q-2,20 -14,30 v40 h-8 v-36 h-36 v36 h-8 v-38 q-10,-2 -14,-8 q-6,8 -4,22 l-6,2 q-6,-14 2,-24z"/></g></g>
-    <path class="ln" pathLength="1" d="M380,268 C640,196 960,196 1220,268"/>
-    <path class="ln" pathLength="1" d="M400,222 C650,156 950,156 1200,222"/>
-    <path class="ln t" pathLength="1" d="M470,206 V246 M560,186 V226 M660,172 V212 M760,166 V206 M840,166 V206 M940,172 V212 M1040,186 V226 M1130,206 V246"/>
-    <path class="ln" pathLength="1" d="M400,222 V290 M1200,222 V290"/>
+  <svg class="wei" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle class="zon" cx="1270" cy="120" r="64" fill="#fff3c4"/>
+    <g class="wolk" fill="#fff" opacity=".85"><ellipse cx="0" cy="70" rx="96" ry="20"/><ellipse cx="54" cy="54" rx="58" ry="19"/></g>
+    <g class="wolk w2" fill="#fff" opacity=".6"><ellipse cx="0" cy="130" rx="70" ry="15"/><ellipse cx="40" cy="120" rx="44" ry="14"/></g>
+    <g id="bos"></g>
+    <path d="M0,262 C220,236 420,258 640,244 C900,228 1120,256 1340,240 C1460,232 1540,240 1600,236 V420 H0Z" fill="#b9d3b0"/>
+    <g class="hek" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"><path pathLength="1" d="M-10,262 C220,238 420,260 640,246 C900,230 1120,258 1340,242 C1460,234 1540,242 1610,238"/><path pathLength="1" d="M-10,278 C220,254 420,276 640,262 C900,246 1120,274 1340,258 C1460,250 1540,258 1610,254"/><path pathLength="1" d="M60,246 V292 M200,238 V284 M340,240 V286 M480,244 V290 M620,236 V282 M760,230 V276 M900,230 V276 M1040,236 V282 M1180,240 V286 M1320,232 V278 M1460,226 V272 M1570,228 V274"/></g>
+    <path d="M0,300 C260,276 520,304 800,288 C1100,270 1340,300 1600,280 V420 H0Z" fill="#8fc49a"/>
+    <g data-horse="graze" data-c="#5b3a29" transform="translate(300,256) scale(1.05)"></g>
+    <g data-horse="graze g2" data-c="#2a2623" transform="translate(760,262) scale(-.92,.92)"></g>
+    <g data-horse="graze g3" data-c="#b98f62" transform="translate(1010,268) scale(.82)"></g>
+    <g class="stap"><g data-horse="walk" data-c="#163a52" transform="translate(0,246) scale(.7)"></g></g>
+    <path d="M0,392 C300,372 600,398 900,384 C1200,370 1400,394 1600,380 V420 H0Z" fill="#6fae7f"/>
+    <g id="gras" fill="#4f8a72"></g>
   </svg>
 </header>
 
 <div class="strip">
-  <div><span class="lab">Waar</span><b>Leise Leane 17, Rijs</b></div>
-  <div><span class="lab">Vorm</span><b>Doe-het-zelf</b></div>
-  <div><span class="lab">Vrij</span><b><span data-count="2">2</span> boxen</b></div>
+  <div><span class="lab">Waar</span><b>Rijs, nabij de Rijsterbossen</b></div>
+  <div><span class="lab">Vorm</span><b>Kleinschalig, doe-het-zelf</b></div>
+  <div><span class="lab">Beschikbaar</span><b>Nog enkele plekken</b></div>
   <div><span class="lab">Vanaf</span><b>1 februari 2027</b></div>
 </div>
 
 <section id="stal">
   <div class="wrap">
-    <div class="sec-h" data-rv><div class="nr">01</div><div><div class="lab">Net begonnen</div><h2>Een nieuwe stal, <i>nog volop in opbouw.</i></h2></div></div>
+    <div class="sec-h" data-rv><div class="nr">01</div><div><div class="lab">Kleinschalig · net begonnen</div><h2>Een nieuwe stal, <i>nog volop in opbouw.</i></h2></div></div>
     <div class="about">
-      <p class="q" data-rv>De stallen zijn gerenoveerd, de rijbak wordt opgeknapt en er is plek voor <mark>nog twee paarden.</mark></p>
+      <p class="q" data-rv>Een kleinschalige pensionstalling met volledig gerenoveerde stallen, en <mark>nog enkele plekken beschikbaar.</mark></p>
       <div data-rv style="--d:150ms">
-        <p>Bij De Wite Brêge sta je in een klein gezelschap, samen met onder meer een vierjarige merrie. Geen grote manege, wel een erf waar je elkaar kent en het werk samen doet.</p>
+        <p>De Wite Brêge is bewust kleinschalig. Je staat hier in een klein gezelschap, samen met onder meer een vierjarige merrie. Geen grote manege, wel een erf waar je elkaar kent, vlak bij de Rijsterbossen.</p>
         <p>De stalling is op doe-het-zelfbasis. De bewoners van het erf houden toezicht: wij zijn hier te gast, en zo gaan we ook met de plek om.</p>
-        <div class="plan"><svg viewBox="0 0 48 48" fill="none" stroke="#e2512c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6,40 V20 L24,8 L42,20 V40 M16,40 V26 H32 V40 M2,40 H46"/></svg><span><b>Toekomstplan:</b> een paddock met schuilstal, zodat de bak straks alleen nog rijbak is.</span></div>
       </div>
     </div>
   </div>
@@ -205,9 +227,9 @@ footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 22px
   <div class="wrap">
     <div class="sec-h" data-rv><div class="nr">02</div><div><div class="lab">Voorzieningen</div><h2>Alles op <i>één erf.</i></h2></div></div>
     <div class="tiles" data-rv>
-      <article class="tile" style="--c:#e2512c"><div class="top"><span>1</span><svg viewBox="0 0 64 64"><path d="M8,56 V26 L32,10 L56,26 V56 M22,56 V36 H42 V56 M22,46 H42 M4,56 H60"/></svg></div><div><h3>Stallen</h3><p>Gerenoveerde buitenstallen, met frisse lucht en zicht op het erf.</p><small>Waterpotje · voerbak · hooinet · strokorrels</small></div></article>
-      <article class="tile" style="--c:#c9962f"><div class="top"><span>2</span><svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="36" rx="4"/><circle cx="32" cy="32" r="9"/><path d="M8,32 H23 M41,32 H56"/></svg></div><div><h3>Rijbak</h3><p>Een buitenbak op het erf. Wordt nu opgeknapt, zodat er weer fijn in gereden kan worden.</p><small>Buitenbak · in opknapbeurt</small></div></article>
-      <article class="tile" style="--c:#4f8a72"><div class="top"><span>3</span><svg viewBox="0 0 64 64"><path d="M4,50 H60 M10,50 V28 M26,50 V28 M42,50 V28 M58,50 V28 M4,34 H60 M4,42 H60 M18,24 q2,-10 8,-12 M34,22 q0,-8 6,-12"/></svg></div><div><h3>Weidegang</h3><p>Omheind grasland naast het erf. In de zomer staan de paarden dag en nacht buiten.</p><small>Mei t/m september · 24/7</small></div></article>
+      <article class="tile" style="--c:#e2512c"><div class="top"><span>1</span><svg viewBox="0 0 64 64"><path d="M8,56 V26 L32,10 L56,26 V56 M22,56 V36 H42 V56 M22,46 H42 M4,56 H60"/></svg></div><div><h3>Stallen</h3><p>Volledig gerenoveerd en nieuw, met zicht op het land en de weidegang.</p></div></article>
+      <article class="tile" style="--c:#c9962f"><div class="top"><span>2</span><svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="36" rx="4"/><circle cx="32" cy="32" r="9"/><path d="M8,32 H23 M41,32 H56"/></svg></div><div><h3>Rijbak</h3><p>Een buitenbak van 20 bij 40 meter, direct naast de weidegang.</p><small>Buitenbak · 20 × 40 m</small></div></article>
+      <article class="tile" style="--c:#4f8a72"><div class="top"><span>3</span><svg viewBox="0 0 64 64"><path d="M4,50 H60 M10,50 V28 M26,50 V28 M42,50 V28 M58,50 V28 M4,34 H60 M4,42 H60 M18,24 q2,-10 8,-12 M34,22 q0,-8 6,-12"/></svg></div><div><h3>Weidegang</h3><p>Omheind grasland, direct naast het erf.</p><small>Mei t/m september</small></div></article>
       <article class="tile" style="--c:#163a52"><div class="top"><span>4</span><svg viewBox="0 0 64 64"><path d="M12,26 H44 V40 a12,12 0 0 1 -12,12 h-8 a12,12 0 0 1 -12,-12Z M44,30 h6 a6,6 0 0 1 0,12 h-6 M22,18 q-4,-5 0,-10 M32,18 q-4,-5 0,-10"/></svg></div><div><h3>Kantine</h3><p>Even zitten met koffie of thee en opwarmen bij de kachel.</p><small>Koffiezetapparaat · waterkoker · toilet · kachel</small></div></article>
     </div>
   </div>
@@ -222,10 +244,10 @@ footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 22px
 
 <section id="dag">
   <div class="wrap">
-    <div class="sec-h" data-rv><div class="nr">04</div><div><div class="lab">Doe-het-zelf</div><h2>Samen draaien we <i>de dag.</i></h2><p>We werken met een rooster, doordeweeks én om het weekend. Zo staan de paarden elke dag op tijd buiten en sta je er nooit alleen voor.</p></div></div>
+    <div class="sec-h" data-rv><div class="nr">04</div><div><div class="lab">Doe-het-zelf</div><h2>Zelf doen, <i>samen regelen.</i></h2><p>De stalling is op doe-het-zelfbasis: je verzorgt je eigen paard en mest zelf je stal. Het buiten zetten en binnen halen verdelen we onderling. Dat rooster maken we per maand, in goed overleg.</p></div></div>
     <div class="line" data-rv>
-      <div class="pt" style="--k:0"><span class="lab">'s Ochtends</span><h3>Buiten zetten</h3><p>Wie roosterdienst heeft zet de paarden buiten en voert de brok.</p></div>
-      <div class="pt" style="--k:1"><span class="lab">Overdag</span><h3>Stal en erf</h3><p>Stallen mesten, ook die van elkaar. Hooinetten vullen en het erf netjes achterlaten.</p></div>
+      <div class="pt" style="--k:0"><span class="lab">'s Ochtends</span><h3>Buiten zetten</h3><p>De paarden gaan naar buiten en krijgen hun brok.</p></div>
+      <div class="pt" style="--k:1"><span class="lab">Overdag</span><h3>Stal en erf</h3><p>Je mest je eigen stal, vult het hooinet en laat het erf netjes achter.</p></div>
       <div class="pt" style="--k:2"><span class="lab">Eind van de middag</span><h3>Binnen halen</h3><p>De paarden gaan naar binnen. Ben je er zelf bij, dan kun je nog een keer brok voeren.</p></div>
     </div>
   </div>
@@ -236,7 +258,7 @@ footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 22px
     <div class="sec-h" data-rv><div class="nr">05</div><div><div class="lab">Het jaar rond</div><h2>Winter op stal, <i>zomer op het land.</i></h2></div></div>
     <div class="duo">
       <div class="se w" data-rv id="snow"><span class="lab">Oktober t/m april</span><h3>Winter</h3><ul><li>Overdag met z'n tweeën of drieën buiten in de bak, met ruwvoer</li><li>'s Nachts op stal</li><li>Dagelijks zelf mest ruimen</li></ul></div>
-      <div class="se z" data-rv style="--d:150ms"><div class="sunb"></div><span class="lab">Mei t/m september</span><h3>Zomer</h3><ul><li>24/7 op het omheinde land, met ruwvoer als dat nodig is</li><li>Bij noodweer, zoals onweer, kunnen ze op stal</li><li>Het land houden we dagelijks bij</li></ul></div>
+      <div class="se z" data-rv style="--d:150ms"><div class="sunb"></div><span class="lab">Mei t/m september</span><h3>Zomer</h3><ul><li>Weidegang op het omheinde land, met ruwvoer als dat nodig is</li><li>Bij noodweer, zoals onweer, kunnen ze op stal</li><li>Het land houden we dagelijks bij</li></ul></div>
     </div>
   </div>
 </section>
@@ -245,11 +267,11 @@ footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 22px
   <div class="wrap">
     <div class="sec-h" data-rv><div class="nr">06</div><div><div class="lab">Tarief</div><h2>Wat het <i>kost.</i></h2></div></div>
     <div class="ticket" data-rv>
-      <div class="l"><span class="lab">Richtprijs per maand</span><div class="eur"><sup>€</sup><span data-count="280">280</span></div><span class="lab" style="opacity:.6">Het bedrag is variabel</span></div>
+      <div class="l"><span class="lab">Richtprijs per maand</span><div class="eur"><sup>€</sup><span data-count="280">280</span></div><span class="lab" style="opacity:.6">Zomertarief volgt</span></div>
       <div class="r">
-        <div><span class="lab" style="color:#4f8a72">Inbegrepen</span><ul><li>Ruwvoer</li><li>Bodembedekking (strokorrels)</li><li>Voerkist voor je eigen voer</li><li>Rijbak, wei en kantine</li></ul></div>
-        <div><span class="lab" style="color:var(--red)">Zelf regelen</span><ul><li>Brok (schaf je zelf aan)</li><li>Een eigen zadelkast</li><li>Extra bodembedekking</li></ul></div>
-        <p><b>Waarom variabel?</b> Wil je meer stalbedekking dan standaard, dan kan dat. We houden het bij en het komt eind van de maand op de factuur.</p>
+        <div><span class="lab" style="color:#4f8a72">Inbegrepen</span><ul><li>Ruwvoer</li><li>Bodembedekking (strokorrels)</li><li>Rijbak, weidegang en kantine</li></ul></div>
+        <div><span class="lab" style="color:var(--red)">Zelf regelen</span><ul><li>Brok (schaf je zelf aan, mag in zakken)</li><li>Een eigen zadelkast</li><li>Extra bodembedekking</li></ul></div>
+        <p><b>Hoe werkt het?</b> In de prijs zit een vaste hoeveelheid bodembedekking. Verbruik je meer, dan verrekenen we dat. Voor de weideperiode van mei t/m september komt er een apart zomertarief.</p>
       </div>
     </div>
   </div>
@@ -259,7 +281,7 @@ footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 22px
   <div class="wrap">
     <div class="sec-h" data-rv><div class="nr">07</div><div><div class="lab">Voor wie</div><h2>Past dit <i>bij jou?</i></h2></div></div>
     <div class="fit">
-      <ol data-rv><li><b>✓</b>Je bent minimaal 18 jaar</li><li><b>✓</b>Je paard is sociaal met andere paarden</li><li><b>✓</b>Je draait mee in het rooster, ook om het weekend</li><li class="n"><b>✕</b>Geen hengsten en geen Shetlanders</li></ol>
+      <ol data-rv><li><b>✓</b>Je bent minimaal 18 jaar</li><li><b>✓</b>Je paard is sociaal met andere paarden</li><li><b>✓</b>Je helpt mee met buiten zetten en binnen halen, ook om het weekend</li><li class="n"><b>✕</b>Geen hengsten en geen Shetlanders</li></ol>
       <div class="xtra" data-rv style="--d:150ms"><div><h3>Les</h3><p>Verder komen met je paard? Les op het erf is mogelijk.</p></div><div><h3>Op vakantie</h3><p>Ben je weg, dan kan je paard die weken in conditie worden gehouden.</p></div></div>
     </div>
   </div>
@@ -268,22 +290,49 @@ footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 22px
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="lab" style="margin-bottom:20px">08 · Kennismaken</div>
-    <h2 data-rv>Steek de brug <i>over.</i></h2>
+    <h2 data-rv>Kom je <i>kennismaken?</i></h2>
     <div class="cg" data-rv style="--d:150ms">
       <p>Stuur een bericht met wat informatie over jezelf en je paard, en de vragen die je nog hebt. Wie weet maken we snel kennis.</p>
-      <a href="https://www.google.com/maps/search/?api=1&query=Leise+Leane+17+Rijs" target="_blank" rel="noopener"><span class="lab">Adres ↗</span><strong>Leise Leane 17<br>Rijs, Friesland</strong></a>
+      <div><span class="lab">Locatie</span><strong>Rijs, nabij de<br>Rijsterbossen</strong></div>
       <div><span class="lab">Telefoon / WhatsApp</span><strong data-contact="telefoon">volgt binnenkort</strong></div>
       <div><span class="lab">E-mail</span><strong data-contact="email">volgt binnenkort</strong></div>
     </div>
   </div>
   <svg class="wave" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 q100,-50 200,0 t200,0 t200,0 t200,0 t200,0 t200,0 t200,0 t200,0 V120 H0Z" fill="#0f2a3c"/></svg>
 </section>
-<footer><div class="wrap"><span>© <span id="yr">2026</span> Pensionstalling De Wite Brêge</span><span>Leise Leane 17 · Rijs · Gaasterland</span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Pensionstalling De Wite Brêge</span><span>Kleinschalige pensionstalling · Rijs · Gaasterland</span></div></footer>
 
 <script src="../assets/common.js"></script>
 <script src="../assets/map.js"></script>
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* paarden tekenen */
+function paard(c) {
+  return '<g class="hs" fill="' + c + '"><path class="tail" d="M42,58 q-24,12 -18,50 q8,-20 22,-32z"/>' +
+    '<rect class="leg l1" x="56" y="78" width="10" height="52" rx="4"/><rect class="leg l2" x="71" y="78" width="10" height="52" rx="4"/>' +
+    '<rect class="leg l3" x="124" y="78" width="10" height="52" rx="4"/><rect class="leg l4" x="139" y="78" width="10" height="52" rx="4"/>' +
+    '<ellipse cx="100" cy="70" rx="48" ry="23"/><circle cx="62" cy="68" r="24"/><circle cx="136" cy="70" r="22"/>' +
+    '<g class="nk"><path d="M128,60 L160,14 L176,18 L158,82 Z"/><path d="M160,14 L178,10 L200,34 L191,43 L170,32 Z"/><path d="M165,13 l2,-13 l9,11z"/></g></g>';
+}
+document.querySelectorAll('[data-horse]').forEach(function (g) {
+  g.innerHTML = paard(g.getAttribute('data-c'));
+  var cls = g.getAttribute('data-horse'); if (cls) cls.split(' ').forEach(function (c) { g.classList.add(c); });
+});
+/* bosrand en gras */
+var NS = 'http://www.w3.org/2000/svg', bos = document.getElementById('bos'), gras = document.getElementById('gras'), h = '';
+function rnd(k) { var x = Math.sin(k * 91.7) * 43758.5; return x - Math.floor(x); }
+for (var x = -20, k = 1; x < 1640; k++) { var r = 30 + rnd(k) * 34; h += '<circle class="tree" cx="' + x.toFixed(0) + '" cy="' + (246 - r * .5).toFixed(0) + '" r="' + r.toFixed(0) + '" fill="' + (k % 3 ? '#4f8a72' : '#3f7a64') + '" style="animation-delay:-' + (rnd(k + 5) * 6).toFixed(1) + 's"/>'; x += r * (.9 + rnd(k + 2) * .5); }
+bos.innerHTML = h; h = '';
+for (var gx = 6, k2 = 1; gx < 1600; k2++) { var gh = 22 + rnd(k2) * 46, lean = (rnd(k2 + 3) - .5) * 16; h += '<path class="spriet" d="M' + gx + ',420 q' + lean.toFixed(0) + ',-' + (gh * .7).toFixed(0) + ' ' + (lean * 1.4).toFixed(0) + ',-' + gh.toFixed(0) + ' q' + (2 - lean * .4).toFixed(0) + ',' + (gh * .5).toFixed(0) + ' 7,' + gh.toFixed(0) + 'z" style="animation-delay:-' + (rnd(k2 + 7) * 4).toFixed(1) + 's"/>'; gx += 9 + rnd(k2 + 1) * 22; }
+gras.innerHTML = h;
+/* meerennend paard */
+var runner = document.querySelector('.runner'), lastY = scrollY, stopT;
+addEventListener('scroll', function () {
+  var y = scrollY; if (y === lastY) return;
+  runner.classList.toggle('on', y > innerHeight * .6); runner.classList.toggle('rev', y < lastY); runner.classList.add('run'); lastY = y;
+  clearTimeout(stopT); stopT = setTimeout(function () { runner.classList.remove('run'); }, 220);
+}, { passive: true });
 var snow = document.getElementById('snow');
 for (var i = 0; i < 14; i++) {
   var f = document.createElement('span'); f.className = 'flake'; f.textContent = '✻'; f.setAttribute('aria-hidden', 'true');
