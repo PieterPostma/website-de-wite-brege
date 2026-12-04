@@ -71,7 +71,13 @@
 
   /* Inrichting: punten overgenomen van het satellietbeeld (beeldpixels x,y), omgezet naar het raster. */
   var J = [1150, 530], EU = [0.739, -0.675], EV = [0.675, 0.739];
-  function I(x, y) { var dx = x - J[0], dy = y - J[1]; return [Math.round(EU[0] * dx + EU[1] * dy + 20), Math.round(EV[0] * dx + EV[1] * dy)]; }
+  /* In het echt loopt de perceelsrand iets schuin weg van de weg; op de kaart trekken we alles
+     recht tegen de ene bomenrij langs de weg aan (sloot op v = -52). */
+  function I(x, y) {
+    var dx = x - J[0], dy = y - J[1], u = EU[0] * dx + EU[1] * dy + 20, v = EV[0] * dx + EV[1] * dy;
+    v += -52 - (-144 + (u + 768) * 0.1364);
+    return [Math.round(u), Math.round(v)];
+  }
   function pts(a) { return a.map(function (p) { return (p.length === 3 ? [p[1], p[2]] : I(p[0], p[1])).join(','); }).join(' '); }  /* ['m',u,v] = al rastercoördinaat */
   function line(a) { return 'M' + a.map(function (p) { return I(p[0], p[1]).join(','); }).join(' L'); }
   function bldI(x, y, w, h, cls) { var c = I(x, y); return bld(c[0], c[1], w, h, cls); }
@@ -82,21 +88,12 @@
       '<path class="wb-fence wb-draw" pathLength="1" d="M' + q.replace(/ /g, ' L') + ' Z"/></g>';
   }
 
-  var WEIDE = [[270, 690], [448, 572], [520, 652], [545, 660], [620, 632], [685, 562], [730, 610], ['m', -370, -193], ['m', -534, -193], ['m', -534, -111], [668, 828], [472, 952], [380, 812]];
+  var WEIDE = [[270, 690], [448, 572], [520, 652], [545, 660], [620, 632], [685, 562], [730, 610], ['m', -370, -132], ['m', -534, -132], ['m', -534, -50], [668, 828], [472, 952], [380, 812]];
   var BAK = [[640, 690], [722, 640], [790, 655], [795, 718], [690, 808], [668, 828], [610, 780], [598, 740]];
-  var RB = '-534,-193 -370,-193 -370,-111 -534,-111';   /* 164 × 82 = 2 : 1 */
+  var RB = '-534,-132 -370,-132 -370,-50 -534,-50';   /* 164 × 82 = 2 : 1 */
   var PADDOCK = [[450, 572], [545, 488], [665, 515], [690, 560], [620, 630], [545, 660], [520, 652]];
   var ERF = [[715, 545], [770, 480], [700, 410], [735, 392], [800, 430], [880, 400], [930, 430], [985, 560], [1000, 600], [945, 625], [800, 618], [740, 582]];
   var T0 = I(0, 400), T1 = I(535, 1040);            /* zandpad aan de zuidwestkant van de weide */
-  var D0 = I(472, 955), D1 = I(800, 728);           /* sloot langs de weide en de rijbak */
-  function vEdge(u) { return D0[1] + (u - D0[0]) * (D1[1] - D0[1]) / (D1[0] - D0[0]); }
-  function belt() {                                  /* bomenstrook tussen weide en weg */
-    var out = '', k = 500;
-    for (var u = T0[0] + 30; u <= -200; u += 26) for (var v = vEdge(u) + 16; v <= -52; v += 24) {
-      k++; out += tree(u + (rnd(k) - .5) * 10, v + (rnd(k + 3) - .5) * 10, 11 + rnd(k + 9) * 6, k);
-    }
-    return out;
-  }
   function treesAt(a, seed) { return a.map(function (p, i) { var c = I(p[0], p[1]); return tree(c[0], c[1], 13 + rnd(seed + i) * 6, seed + i); }).join(''); }
   function horse(cls, rx, ry, dur, a) {
     return '<g><ellipse class="wb-horse' + cls + '" rx="' + rx + '" ry="' + ry + '"/><animateMotion dur="' + dur + 's" repeatCount="indefinite" rotate="auto" path="' + line(a) + ' Z"/></g>';
@@ -132,7 +129,6 @@
     /* sloten, zandpad en de vaart achter de stal */
     '<path class="wb-water thin wb-draw" pathLength="1" d="' + line([[100, 458], [380, 370], [700, 300]]) + '"/>' +
     '<path class="wb-water thin wb-draw" pathLength="1" d="M' + (T0[0] - 24) + ',' + T0[1] + ' L' + (T1[0] - 24) + ',' + (T1[1] - 4) + '"/>' +
-    '<path class="wb-water thin wb-draw" pathLength="1" d="' + line([[472, 955], [668, 830], [800, 728]]) + '"/>' +
     '<path class="wb-path wb-draw" pathLength="1" d="M' + T0.join(',') + ' L' + T1.join(',') + '"/>' +
     '<path class="wb-water wb-draw" pathLength="1" d="M' + VAART + ',-1100 V1000"/>' +
     '<text class="wb-label w" transform="translate(' + (VAART - 16) + ' -620) rotate(90)" text-anchor="middle">vaart</text>' +
@@ -157,10 +153,9 @@
     bldI(670, 442, 26, 44, 'wb-roof2') +
     '<g class="wb-zone" data-zone="1">' + bldI(832, 378, 50, 76, 'wb-zshape z1') + '</g>' +
     '<g class="wb-zone" data-zone="4">' + bldI(833, 520, 38, 38, 'wb-zshape z4') + '</g>' +
-    /* bomen: twee rijen langs de weg, een brede strook langs de weide, langs de zijweg en de vaart, een bosje */
+    /* bomen: twee rijen langs de weg, langs de zijweg en de vaart, een bosje */
     '<g class="wb-trees">' +
     rowU(-36, -200, 900, 3, nearCross) + rowU(-36, -1500, TU - 20, 30) + rowU(36, -1500, 900, 60, nearCross) +
-    belt() +
     rowV(32, -1100, -44, 120) + rowV(-28, -1100, -44, 160) + rowV(VAART - 30, -1100, -400, 200) +
     rowV(VAART + 28, 50, 1000, 240) + rowV(VAART - 30, 50, 1000, 280) +
     wood(60, 260, -900, -330, 320) +
@@ -174,7 +169,7 @@
     /* markers */
     (function () {
       function mk(n, x, y) { var c = I(x, y); return marker(n, c[0], c[1]); }
-      return mk(3, 470, 790) + marker(2, -452, -152) + mk(1, 832, 378) + mk(4, 833, 520);
+      return mk(3, 470, 790) + marker(2, -452, -91) + mk(1, 832, 378) + mk(4, 833, 520);
     })() +
     /* kompas */
     '<g transform="translate(90,870)"><g class="wb-compass wb-pop" style="--i:20"><circle r="44"/><path d="M0,-32 L9,0 L0,32 L-9,0 Z"/><path class="n" d="M0,-32 L9,0 L-9,0 Z"/><text y="-50" text-anchor="middle">N</text></g></g>' +
