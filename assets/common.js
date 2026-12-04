@@ -34,6 +34,7 @@ var WB_CONTACT = {
         if (!es[0].isIntersecting) return; ob.disconnect();
         var t0 = performance.now(), dur = 1400;
         (function tick(t) { var p = Math.min(1, (t - t0) / dur); set(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
+        setTimeout(function () { set(to); }, dur + 150); /* altijd op de juiste waarde eindigen */
       }, { threshold: 0.6 }).observe(el);
     });
 
