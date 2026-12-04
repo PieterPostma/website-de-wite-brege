@@ -65,8 +65,6 @@ section { padding: clamp(80px, 11vw, 150px) 0; position: relative; }
   -webkit-mask-image: radial-gradient(circle closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 72%, transparent 100%); }
 @keyframes fade { to { opacity: 1; } }
 .film video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.film .again { position: absolute; left: 50%; bottom: 17%; translate: -50% 0; padding: 10px 18px; border: 0; border-radius: 99px; background: rgba(255, 255, 255, .94); color: var(--blue); font: 800 .86rem Manrope, sans-serif; cursor: pointer; box-shadow: 4px 4px 0 var(--red); white-space: nowrap; }
-.film .again:hover { background: var(--red); color: #fff; }
 @media (max-width: 860px) {
   .hero { min-height: 0; align-items: flex-start; }
   .hero-g { grid-template-columns: 1fr; grid-template-areas: "kop" "film" "tekst"; }
@@ -185,8 +183,7 @@ footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 22px
       <h1><span>De Wite</span><span><i>Brêge</i></span></h1>
     </div>
     <figure class="film">
-      <video src="../assets/weide.mp4" poster="../assets/weide-start.jpg" autoplay muted playsinline preload="auto" aria-label="Twee paarden aan het hek die de wei in lopen"></video>
-      <button class="again" type="button" hidden>↻ Nog een keer</button>
+      <video src="../assets/weide.mp4" poster="../assets/weide-start.jpg" autoplay muted loop playsinline preload="auto" aria-label="Twee paarden aan het hek die de wei in lopen en weer terugkomen"></video>
     </figure>
     <div class="tekst">
       <p><b>Kleinschalige pensionstalling in Rijs, nabij de Rijsterbossen.</b><br>Rust en ruimte voor je paard, met de bossen van Gaasterland om de hoek.</p>
@@ -318,10 +315,6 @@ document.querySelectorAll('[data-horse]').forEach(function (g) {
   g.innerHTML = paard(g.getAttribute('data-c'));
   var cls = g.getAttribute('data-horse'); if (cls) cls.split(' ').forEach(function (c) { g.classList.add(c); });
 });
-/* video: speelt één keer, blijft op het grazende paard staan */
-var film = document.querySelector('.film video'), again = document.querySelector('.film .again');
-film.addEventListener('ended', function () { again.hidden = false; });
-again.addEventListener('click', function () { again.hidden = true; film.currentTime = 0; film.play(); });
 /* meerennend paard */
 var runner = document.querySelector('.runner'), lastY = scrollY, stopT;
 addEventListener('scroll', function () {
