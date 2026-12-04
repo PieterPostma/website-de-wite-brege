@@ -20,6 +20,11 @@
 .wb-water { fill: none; stroke: var(--m-water); stroke-width: 20; stroke-linecap: round; stroke-linejoin: round; }
 .wb-water.thin { stroke-width: 9; }
 .wb-road { fill: none; stroke: var(--m-road); stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; }
+.wb-road-edge { fill: none; stroke: var(--m-ink); stroke-opacity: .22; stroke-width: 30; stroke-linecap: round; opacity: 0; transition: opacity 1s .5s; }
+.is-live .wb-road-edge { opacity: 1; }
+.wb-br-deck { fill: #fff; stroke: var(--m-ink); stroke-width: 3; }
+.wb-br-rail { fill: none; stroke: var(--m-ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.wb-bridge.hot .wb-br-deck { stroke: var(--m-accent); stroke-width: 5; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .28)); }
 .wb-path { fill: none; stroke: var(--m-path); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
 .wb-draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s cubic-bezier(.6, 0, .2, 1) .5s; }
 .wb-fence { fill: none; stroke: var(--m-line); stroke-width: 4; stroke-linejoin: round; transition-delay: 1.3s; }
