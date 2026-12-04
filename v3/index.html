@@ -50,11 +50,12 @@ section { padding: clamp(80px, 11vw, 150px) 0; position: relative; }
 @keyframes up { to { opacity: 1; transform: none; } }
 .hero aside { border-left: 2px solid var(--blue); padding-left: 22px; margin-bottom: 14px; opacity: 0; animation: up 1s .5s forwards; }
 .hero aside p { font-size: 1.08rem; }
-.film { position: relative; margin: 0 0 28px; max-width: 440px; aspect-ratio: 1; border-radius: 22px; overflow: hidden; border: 1px solid var(--blue); box-shadow: 10px 10px 0 var(--red); background: var(--sky); rotate: -1.5deg; opacity: 0; animation: up 1s .3s forwards; }
-.film video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.film .again { position: absolute; right: 12px; bottom: 12px; padding: 9px 14px; border: 0; border-radius: 99px; background: rgba(255, 255, 255, .92); color: var(--blue); font: 800 .82rem Manrope, sans-serif; cursor: pointer; }
+.film { position: relative; margin: auto 0 0; height: clamp(340px, 50vw, 82svh); overflow: hidden; background: var(--sky); border-top: 1px solid var(--blue); opacity: 0; animation: fade 1.4s .3s forwards; }
+@keyframes fade { to { opacity: 1; } }
+.film video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.film .again { position: absolute; right: clamp(16px, 4vw, 48px); bottom: clamp(16px, 3vw, 32px); padding: 11px 18px; border: 0; border-radius: 99px; background: rgba(255, 255, 255, .94); color: var(--blue); font: 800 .88rem Manrope, sans-serif; cursor: pointer; box-shadow: 4px 4px 0 var(--red); }
 .film .again:hover { background: var(--red); color: #fff; }
-@media (max-width: 860px) { .film { max-width: none; rotate: 0deg; } }
+@media (max-width: 700px) { .film { height: 96vw; } .film video { object-position: 50% 70%; } }
 .status { display: inline-flex; gap: 16px; align-items: center; background: var(--white); border: 1px solid var(--blue); padding: 14px 22px 14px 18px; border-radius: 12px; margin-bottom: 30px; box-shadow: 6px 6px 0 var(--red); }
 .status b { display: block; font: 400 clamp(1.7rem, 3.2vw, 2.5rem)/1 'Instrument Serif', serif; } .status small { display: block; font-size: .74rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; margin-top: 6px; }
 .status u { text-decoration: none; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--red); animation: bl 1.4s infinite; } @keyframes bl { 50% { opacity: .2; } }
@@ -64,14 +65,7 @@ section { padding: clamp(80px, 11vw, 150px) 0; position: relative; }
 @keyframes dr { to { stroke-dashoffset: 0; } }
 @keyframes wv { to { transform: translateX(-200px); } }
 
-.wei { width: 100%; display: block; margin-top: auto; }
-.hero-g { position: relative; z-index: 1; margin-bottom: clamp(-110px, -7vw, -30px); }
-.wei .zon { animation: zon 2.4s cubic-bezier(.2, .8, .2, 1) both; transform-box: fill-box; } @keyframes zon { from { transform: translateY(140px); opacity: 0; } }
-.wei .wolk { animation: wolk 80s linear infinite; } .wei .wolk.w2 { animation-duration: 120s; animation-delay: -50s; } @keyframes wolk { from { transform: translateX(-200px); } to { transform: translateX(1800px); } }
-.wei .hek path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: dr 2.4s cubic-bezier(.6, 0, .2, 1) .4s forwards; } @keyframes dr { to { stroke-dashoffset: 0; } }
-.wei .tree { transform-box: fill-box; transform-origin: 50% 100%; animation: tr 6s ease-in-out infinite alternate; } @keyframes tr { to { transform: skewX(2.5deg); } }
-.wei .spriet { transform-box: fill-box; transform-origin: 50% 100%; animation: spr 3.6s ease-in-out infinite alternate; } @keyframes spr { from { transform: skewX(-9deg); } to { transform: skewX(10deg); } }
-.wei .stap { animation: stap 70s linear infinite; } @keyframes stap { from { transform: translateX(-200px); } to { transform: translateX(1750px); } }
+.hero-g { position: relative; z-index: 1; margin-bottom: clamp(40px, 6vw, 80px); }
 /* paard (gedeeld door weidescene en meerennend paard) */
 .hs .leg { transform-box: fill-box; transform-origin: 50% 4%; }
 .hs .nk { transform-box: fill-box; transform-origin: 17% 80%; }
@@ -89,8 +83,7 @@ section { padding: clamp(80px, 11vw, 150px) 0; position: relative; }
 .runner.run .leg { animation: ren .42s linear infinite; } .runner.run .l2 { animation-delay: -.07s; } .runner.run .l3 { animation-delay: -.21s; } .runner.run .l4 { animation-delay: -.28s; }
 @keyframes ren { 0% { transform: rotate(38deg); } 50% { transform: rotate(-42deg); } 100% { transform: rotate(38deg); } }
 .runner.run .tail { animation: none; transform: rotate(48deg); }
-@media (max-width: 700px) { .wei { height: 220px; } .runner { width: 84px; left: calc(var(--scroll, 0) * (100vw - 110px) + 8px); } }
-
+@media (max-width: 700px) { 
 /* strip */
 .strip { background: var(--blue); color: #fff; display: grid; grid-template-columns: repeat(4, 1fr); }
 .strip div { padding: 26px clamp(16px, 3vw, 40px); border-right: 1px solid rgba(255, 255, 255, .16); } .strip div:last-child { border: 0; }
@@ -186,32 +179,15 @@ footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 22px
       <div class="status"><u></u><span><b>Stal in opbouw</b><small>Nog enkele plekken beschikbaar</small></span></div>
       <h1><span>De Wite</span><span><i>Brêge</i></span></h1>
     </div>
-    <div class="rechts">
-    <figure class="film">
-      <video src="../assets/weide.mp4" poster="../assets/weide-start.jpg" autoplay muted playsinline preload="auto" aria-label="Twee paarden aan het hek die de wei in lopen"></video>
-      <button class="again" type="button" hidden>↻ Nog een keer</button>
-    </figure>
     <aside>
       <p><b>Kleinschalige pensionstalling in Rijs, nabij de Rijsterbossen.</b><br>Rust en ruimte voor je paard, met de bossen van Gaasterland om de hoek.</p>
       <a class="btn" href="#contact">Kom kennismaken →</a>
     </aside>
-    </div>
   </div>
-  <svg class="wei" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <circle class="zon" cx="1270" cy="120" r="64" fill="#fff3c4"/>
-    <g class="wolk" fill="#fff" opacity=".85"><ellipse cx="0" cy="70" rx="96" ry="20"/><ellipse cx="54" cy="54" rx="58" ry="19"/></g>
-    <g class="wolk w2" fill="#fff" opacity=".6"><ellipse cx="0" cy="130" rx="70" ry="15"/><ellipse cx="40" cy="120" rx="44" ry="14"/></g>
-    <g id="bos"></g>
-    <path d="M0,262 C220,236 420,258 640,244 C900,228 1120,256 1340,240 C1460,232 1540,240 1600,236 V420 H0Z" fill="#b9d3b0"/>
-    <g class="hek" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"><path pathLength="1" d="M-10,262 C220,238 420,260 640,246 C900,230 1120,258 1340,242 C1460,234 1540,242 1610,238"/><path pathLength="1" d="M-10,278 C220,254 420,276 640,262 C900,246 1120,274 1340,258 C1460,250 1540,258 1610,254"/><path pathLength="1" d="M60,246 V292 M200,238 V284 M340,240 V286 M480,244 V290 M620,236 V282 M760,230 V276 M900,230 V276 M1040,236 V282 M1180,240 V286 M1320,232 V278 M1460,226 V272 M1570,228 V274"/></g>
-    <path d="M0,300 C260,276 520,304 800,288 C1100,270 1340,300 1600,280 V420 H0Z" fill="#8fc49a"/>
-    <g data-horse="graze" data-c="#5b3a29" transform="translate(300,256) scale(1.05)"></g>
-    <g data-horse="graze g2" data-c="#2a2623" transform="translate(760,262) scale(-.92,.92)"></g>
-    <g data-horse="graze g3" data-c="#b98f62" transform="translate(1010,268) scale(.82)"></g>
-    <g class="stap"><g data-horse="walk" data-c="#163a52" transform="translate(0,246) scale(.7)"></g></g>
-    <path d="M0,392 C300,372 600,398 900,384 C1200,370 1400,394 1600,380 V420 H0Z" fill="#6fae7f"/>
-    <g id="gras" fill="#4f8a72"></g>
-  </svg>
+  <figure class="film">
+    <video src="../assets/weide.mp4" poster="../assets/weide-start.jpg" autoplay muted playsinline preload="auto" aria-label="Twee paarden aan het hek die de wei in lopen"></video>
+    <button class="again" type="button" hidden>↻ Nog een keer</button>
+  </figure>
 </header>
 
 <div class="strip">
@@ -343,13 +319,6 @@ document.querySelectorAll('[data-horse]').forEach(function (g) {
   g.innerHTML = (/graze/.test(t) ? graas : paard)(g.getAttribute('data-c'));
   var cls = g.getAttribute('data-horse'); if (cls) cls.split(' ').forEach(function (c) { g.classList.add(c); });
 });
-/* bosrand en gras */
-var NS = 'http://www.w3.org/2000/svg', bos = document.getElementById('bos'), gras = document.getElementById('gras'), h = '';
-function rnd(k) { var x = Math.sin(k * 91.7) * 43758.5; return x - Math.floor(x); }
-for (var x = -20, k = 1; x < 1640; k++) { var r = 30 + rnd(k) * 34; h += '<circle class="tree" cx="' + x.toFixed(0) + '" cy="' + (246 - r * .5).toFixed(0) + '" r="' + r.toFixed(0) + '" fill="' + (k % 3 ? '#4f8a72' : '#3f7a64') + '" style="animation-delay:-' + (rnd(k + 5) * 6).toFixed(1) + 's"/>'; x += r * (.9 + rnd(k + 2) * .5); }
-bos.innerHTML = h; h = '';
-for (var gx = 6, k2 = 1; gx < 1600; k2++) { var gh = 22 + rnd(k2) * 46, lean = (rnd(k2 + 3) - .5) * 16; h += '<path class="spriet" d="M' + gx + ',420 q' + lean.toFixed(0) + ',-' + (gh * .7).toFixed(0) + ' ' + (lean * 1.4).toFixed(0) + ',-' + gh.toFixed(0) + ' q' + (2 - lean * .4).toFixed(0) + ',' + (gh * .5).toFixed(0) + ' 7,' + gh.toFixed(0) + 'z" style="animation-delay:-' + (rnd(k2 + 7) * 4).toFixed(1) + 's"/>'; gx += 9 + rnd(k2 + 1) * 22; }
-gras.innerHTML = h;
 /* video: speelt één keer, blijft op het grazende paard staan */
 var film = document.querySelector('.film video'), again = document.querySelector('.film .again');
 film.addEventListener('ended', function () { again.hidden = false; });
