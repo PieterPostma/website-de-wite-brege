@@ -50,12 +50,20 @@ section { padding: clamp(80px, 11vw, 150px) 0; position: relative; }
 @keyframes up { to { opacity: 1; transform: none; } }
 .hero aside { border-left: 2px solid var(--blue); padding-left: 22px; margin-bottom: 14px; opacity: 0; animation: up 1s .5s forwards; }
 .hero aside p { font-size: 1.08rem; }
-.film { position: relative; margin: auto 0 0; height: clamp(340px, 50vw, 82svh); overflow: hidden; background: var(--sky); border-top: 1px solid var(--blue); opacity: 0; animation: fade 1.4s .3s forwards; }
+/* video in de hoek: nooit groter dan de bron (960 px), vervaagt naar de achtergrond */
+.hero { position: relative; }
+.film { position: absolute; z-index: 0; top: 0; right: 0; margin: 0; width: min(50vw, 540px); aspect-ratio: 1; opacity: 0; animation: fade 1.6s .3s forwards;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 26%), linear-gradient(#000 74%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 26%), linear-gradient(#000 74%, transparent); mask-composite: intersect; }
 @keyframes fade { to { opacity: 1; } }
-.film video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
-.film .again { position: absolute; right: clamp(16px, 4vw, 48px); bottom: clamp(16px, 3vw, 32px); padding: 11px 18px; border: 0; border-radius: 99px; background: rgba(255, 255, 255, .94); color: var(--blue); font: 800 .88rem Manrope, sans-serif; cursor: pointer; box-shadow: 4px 4px 0 var(--red); }
+.film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.film .again { position: absolute; right: 22px; top: 62%; padding: 11px 18px; border: 0; border-radius: 99px; background: rgba(255, 255, 255, .94); color: var(--blue); font: 800 .88rem Manrope, sans-serif; cursor: pointer; box-shadow: 4px 4px 0 var(--red); }
 .film .again:hover { background: var(--red); color: #fff; }
-@media (max-width: 700px) { .film { height: 96vw; } .film video { object-position: 50% 70%; } }
+@media (max-width: 860px) {
+  .hero { padding-top: 86vw; }
+  .film { width: 100%; -webkit-mask-image: linear-gradient(#000 66%, transparent 98%); mask-image: linear-gradient(#000 66%, transparent 98%); }
+  .film .again { top: auto; bottom: 34%; right: 16px; }
+}
 .status { display: inline-flex; gap: 16px; align-items: center; background: var(--white); border: 1px solid var(--blue); padding: 14px 22px 14px 18px; border-radius: 12px; margin-bottom: 30px; box-shadow: 6px 6px 0 var(--red); }
 .status b { display: block; font: 400 clamp(1.7rem, 3.2vw, 2.5rem)/1 'Instrument Serif', serif; } .status small { display: block; font-size: .74rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; margin-top: 6px; }
 .status u { text-decoration: none; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--red); animation: bl 1.4s infinite; } @keyframes bl { 50% { opacity: .2; } }
@@ -65,7 +73,7 @@ section { padding: clamp(80px, 11vw, 150px) 0; position: relative; }
 @keyframes dr { to { stroke-dashoffset: 0; } }
 @keyframes wv { to { transform: translateX(-200px); } }
 
-.hero-g { position: relative; z-index: 1; margin-bottom: clamp(40px, 6vw, 80px); }
+.hero-g { position: relative; z-index: 1; margin-top: auto; margin-bottom: clamp(40px, 6vw, 80px); }
 /* paard (gedeeld door weidescene en meerennend paard) */
 .hs .leg { transform-box: fill-box; transform-origin: 50% 4%; }
 .hs .nk { transform-box: fill-box; transform-origin: 17% 80%; }
@@ -171,9 +179,13 @@ footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 22px
 <body>
 <nav class="nav" aria-label="Hoofdmenu"><b>De Wite <i>Brêge</i></b><div><a href="#stal">De stal</a><a href="#plattegrond">Plattegrond</a><a href="#seizoenen">Seizoenen</a><a href="#tarief">Tarief</a><a class="cta" href="#contact">Kennismaken</a></div></nav>
 <div class="rail" aria-hidden="true"><i></i></div>
-<div class="runner" aria-hidden="true"><svg viewBox="0 0 210 140"><g data-horse="" data-c="#163a52"></g></svg></div>
+<div class="runner" aria-hidden="true"><svg viewBox="0 0 210 162"><g data-horse="" data-c="#163a52"></g></svg></div>
 
 <header class="hero">
+  <figure class="film">
+    <video src="../assets/weide.mp4" poster="../assets/weide-start.jpg" autoplay muted playsinline preload="auto" aria-label="Twee paarden aan het hek die de wei in lopen"></video>
+    <button class="again" type="button" hidden>↻ Nog een keer</button>
+  </figure>
   <div class="wrap hero-g">
     <div>
       <div class="status"><u></u><span><b>Stal in opbouw</b><small>Nog enkele plekken beschikbaar</small></span></div>
@@ -184,10 +196,6 @@ footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 22px
       <a class="btn" href="#contact">Kom kennismaken →</a>
     </aside>
   </div>
-  <figure class="film">
-    <video src="../assets/weide.mp4" poster="../assets/weide-start.jpg" autoplay muted playsinline preload="auto" aria-label="Twee paarden aan het hek die de wei in lopen"></video>
-    <button class="again" type="button" hidden>↻ Nog een keer</button>
-  </figure>
 </header>
 
 <div class="strip">
@@ -216,7 +224,7 @@ footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 22px
     <div class="tiles" data-rv>
       <article class="tile" style="--c:#e2512c"><div class="top"><span>1</span><svg viewBox="0 0 64 64"><path d="M8,56 V26 L32,10 L56,26 V56 M22,56 V36 H42 V56 M22,46 H42 M4,56 H60"/></svg></div><div><h3>Stallen</h3><p>Volledig gerenoveerd en nieuw, met zicht op het land en de weidegang.</p></div></article>
       <article class="tile" style="--c:#c9962f"><div class="top"><span>2</span><svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="36" rx="4"/><circle cx="32" cy="32" r="9"/><path d="M8,32 H23 M41,32 H56"/></svg></div><div><h3>Rijbak</h3><p>Een buitenbak van 20 bij 40 meter, direct naast de weidegang.</p><small>Buitenbak · 20 × 40 m</small></div></article>
-      <article class="tile" style="--c:#4f8a72"><div class="top"><span>3</span><svg viewBox="0 0 64 64"><path d="M4,50 H60 M10,50 V28 M26,50 V28 M42,50 V28 M58,50 V28 M4,34 H60 M4,42 H60 M18,24 q2,-10 8,-12 M34,22 q0,-8 6,-12"/></svg></div><div><h3>Weidegang</h3><p>Omheind grasland, direct naast het erf.</p><small>Mei t/m september</small></div></article>
+      <article class="tile" style="--c:#4f8a72"><div class="top"><span>3</span><svg viewBox="0 0 64 64"><path d="M4,50 H60 M10,50 V28 M26,50 V28 M42,50 V28 M58,50 V28 M4,34 H60 M4,42 H60 M18,24 q2,-10 8,-12 M34,22 q0,-8 6,-12"/></svg></div><div><h3>Weidegang</h3><p>Omheind grasland, direct naast het erf.</p></div></article>
       <article class="tile" style="--c:#163a52"><div class="top"><span>4</span><svg viewBox="0 0 64 64"><path d="M12,26 H44 V40 a12,12 0 0 1 -12,12 h-8 a12,12 0 0 1 -12,-12Z M44,30 h6 a6,6 0 0 1 0,12 h-6 M22,18 q-4,-5 0,-10 M32,18 q-4,-5 0,-10"/></svg></div><div><h3>Kantine</h3><p>Even zitten met koffie of thee en opwarmen bij de kachel.</p><small>Koffiezetapparaat · waterkoker · toilet · kachel</small></div></article>
     </div>
   </div>
@@ -295,8 +303,8 @@ footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 22px
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 /* paarden tekenen */
-function achterbeen(x, k) { return '<path class="leg ' + k + '" d="M' + (x - 4) + ',78 h22 c0,16 -6,22 -7,30 l-1,14 l3,8 h-13 l1,-8 l0,-12 c-4,-8 -6,-18 -5,-32z"/>'; }
-function voorbeen(x, k) { return '<path class="leg ' + k + '" d="M' + x + ',80 h16 l-3,28 l-1,14 l3,8 h-13 l1,-8 l-2,-14z"/>'; }
+function achterbeen(x, k) { return '<path class="leg ' + k + '" d="M' + (x - 4) + ',78 h22 c0,18 -6,28 -7,40 l-1,26 l3,8 h-13 l1,-8 l0,-24 c-4,-10 -6,-22 -5,-42z"/>'; }
+function voorbeen(x, k) { return '<path class="leg ' + k + '" d="M' + x + ',80 h16 l-3,44 l-1,20 l3,8 h-13 l1,-8 l-2,-20z"/>'; }
 function lijf() {
   return '<path class="tail" d="M46,54 c-18,2 -26,26 -22,60 c4,-6 8,-10 10,-12 c0,-14 4,-30 14,-40z"/>' +
     '<g style="filter:brightness(.7)">' + achterbeen(66, 'l2') + voorbeen(138, 'l4') + '</g>' +
