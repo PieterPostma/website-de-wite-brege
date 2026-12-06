@@ -5,7 +5,7 @@
    Er staan bewust geen straatnamen of herkenningspunten op. */
 (function () {
   var ZONES = [
-    { n: 1, t: 'Stallen', s: 'Volledig gerenoveerd', d: 'Volledig gerenoveerd en nieuw, met zicht op het land en de weidegang. Er zijn nog enkele plekken beschikbaar.' },
+    { n: 1, t: 'Stallen', s: 'Volledig gerenoveerd', d: 'Volledig gerenoveerd, met uitzicht op de weidegang. Er zijn nog enkele plekken beschikbaar.' },
     { n: 2, t: 'Rijbak', s: 'Buitenbak van 20 × 40 meter', d: 'Een buitenbak van 20 bij 40 meter, direct naast de weidegang.' },
     { n: 3, t: 'Weidegang', s: 'Omheind grasland', d: 'Omheinde weidegang direct naast het erf.' },
     { n: 4, t: 'Kantine', s: 'Even opwarmen', d: 'Met koffiezetapparaat, waterkoker, toilet en kachel. Voor een bakje koffie na het mesten.' }
