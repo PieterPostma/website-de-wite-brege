@@ -2,9 +2,9 @@
 
 /* ── CONTACTGEGEVENS: vul hier in, dan verschijnen ze automatisch in alle versies ── */
 var WB_CONTACT = {
-  telefoon: '',   // bijv. '06 12 34 56 78'
-  whatsapp: '',   // alleen cijfers met landcode, bijv. '31612345678'
-  email: ''       // bijv. 'info@dewitebrege.nl'
+  telefoon: '06 82613366',
+  whatsapp: '31682613366',   // alleen cijfers met landcode
+  email: 'yaradevries@hotmail.com'
 };
 
 (function () {

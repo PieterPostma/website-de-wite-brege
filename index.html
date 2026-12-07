@@ -193,6 +193,7 @@ section { padding: clamp(80px, 11vw, 150px) 0; position: relative; }
 .cg { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 40px; margin-top: 100px; }
 .cg > * { text-decoration: none; display: block; border-top: 2px solid #fff; padding-top: 16px; } .cg strong { display: block; font: 400 var(--d1)/var(--lh-head) 'Instrument Serif', serif; margin-top: 8px; text-decoration: underline 2px transparent; text-underline-offset: 6px; transition: text-decoration-color var(--dur-2) var(--ease), text-underline-offset var(--dur-2) var(--ease); }
 .cg a { transition: border-color var(--dur-2) var(--ease); } .cg a:hover strong, .cg a:focus-visible strong { text-decoration-color: currentColor; text-underline-offset: 4px; }
+.cg strong a { text-decoration: none; overflow-wrap: anywhere; } .cg strong:has(a[href]):hover { text-decoration-color: currentColor; text-underline-offset: 4px; }
 .cg .lab { opacity: .8; } .is-leeg { opacity: .65; font-style: italic; }
 @media (max-width: 860px) { .cg { grid-template-columns: 1fr; gap: 32px; margin-top: 64px; } }
 .contact svg.wave { display: block; width: 100%; margin-top: 140px; }
@@ -313,8 +314,8 @@ footer { background: var(--blue2); color: rgba(255, 255, 255, .7); padding: 44px
     <div class="cg" data-rv style="--d:150ms">
       <p>Stuur een bericht met wat informatie over jezelf en je paard, en de vragen die je nog hebt. Wie weet maken we snel kennis.</p>
       <div><span class="lab">Locatie</span><strong>Rijs, nabij de<br>Rijsterbossen</strong></div>
-      <div><span class="lab">Telefoon / WhatsApp</span><strong data-contact="telefoon">volgt binnenkort</strong></div>
-      <div><span class="lab">E-mail</span><strong data-contact="email">volgt binnenkort</strong></div>
+      <div><span class="lab">Telefoon / WhatsApp</span><strong><a data-contact="telefoon">volgt binnenkort</a></strong></div>
+      <div><span class="lab">E-mail</span><strong><a data-contact="email">volgt binnenkort</a></strong></div>
     </div>
   </div>
   <svg class="wave" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,60 q100,-50 200,0 t200,0 t200,0 t200,0 t200,0 t200,0 t200,0 t200,0 V120 H0Z" fill="#0f2a3c"/></svg>
