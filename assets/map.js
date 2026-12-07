@@ -8,7 +8,7 @@
     { n: 1, t: 'Stallen', s: 'Volledig gerenoveerd', d: 'Volledig gerenoveerd, met uitzicht op de weidegang. Er zijn nog enkele plekken beschikbaar.' },
     { n: 2, t: 'Rijbak', s: 'Buitenbak van 20 × 40 meter', d: 'Een buitenbak van 20 bij 40 meter, direct naast de weidegang.' },
     { n: 3, t: 'Weidegang', s: 'Omheind grasland', d: 'Omheinde weidegang direct naast het erf.' },
-    { n: 4, t: 'Kantine', s: 'Even opwarmen', d: 'Met koffiezetapparaat, waterkoker, toilet en kachel. Voor een bakje koffie na het mesten.' }
+    { n: 4, t: 'Kantine', s: 'Even opwarmen', d: 'Met koffiezetapparaat, waterkoker, toilet en kachel. Voor een bakje koffie nadat je je paard hebt verzorgd.' }
   ];
 
   /* raster: u loopt langs de weg (naar het noordoosten), v langs de vaart (naar het zuidoosten).
