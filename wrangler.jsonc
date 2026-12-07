@@ -1,0 +1,9 @@
+{
+  // Cloudflare: de site bestaat alleen uit statische bestanden
+  "name": "website-de-wite-brege",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}

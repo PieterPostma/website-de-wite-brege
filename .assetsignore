@@ -1,0 +1,8 @@
+.git
+.gitignore
+.assetsignore
+.claude
+wrangler.jsonc
+node_modules
+*.docx
+weidepaarden*.jpg
