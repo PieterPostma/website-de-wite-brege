@@ -1,4 +1,4 @@
-/* Gedeelde logica voor alle versies van de site van De Wite Brêge. */
+/* Gedeelde logica voor de site van De Wite Brêge (https://dewitebrege.nl). */
 
 /* ── CONTACTGEGEVENS: vul hier in, dan verschijnen ze automatisch in alle versies ── */
 var WB_CONTACT = {
